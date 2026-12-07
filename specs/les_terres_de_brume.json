@@ -1,0 +1,118 @@
+{
+  "title": "Les Terres de Brume",
+  "theme": "medieval",
+  "world": {
+    "size": 300,
+    "biomes": [
+      {
+        "name": "Village",
+        "color": "#7a8c5a",
+        "props": "village",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 60,
+        "flat": 0.9
+      },
+      {
+        "name": "Foret",
+        "color": "#3a5a2a",
+        "props": "foret",
+        "center": [
+          100,
+          0
+        ],
+        "radius": 90
+      }
+    ],
+    "dungeon": {
+      "center": [
+        -150,
+        60
+      ],
+      "radius": 45,
+      "floors": 2
+    }
+  },
+  "startPosition": [
+    0,
+    22
+  ],
+  "player": {
+    "hp": 100,
+    "atk": 10,
+    "def": 5
+  },
+  "skills": [
+    {
+      "id": "s1",
+      "name": "Taillade",
+      "mp": 8,
+      "damage": 22,
+      "radius": 3,
+      "color": "#60a0ff",
+      "maxRank": 3,
+      "level": 1
+    }
+  ],
+  "enemies": [
+    {
+      "id": "loup",
+      "name": "Loup",
+      "hp": 30,
+      "attack": 6,
+      "xp": 12
+    }
+  ],
+  "boss": {
+    "name": "Seigneur de la Brume",
+    "hp": 400,
+    "attack": 18,
+    "xp": 300,
+    "color": "#8040a0"
+  },
+  "items": {
+    "potion": {
+      "type": "potion",
+      "heal": 40
+    }
+  },
+  "quests": [
+    {
+      "id": "q1",
+      "name": "Chasse",
+      "goal": {
+        "type": "kill",
+        "target": "loup",
+        "count": 5
+      },
+      "reward": {
+        "xp": 50,
+        "gold": 30
+      },
+      "count": 1,
+      "rewardXp": 50,
+      "rewardGold": 20
+    }
+  ],
+  "npcs": [
+    {
+      "name": "Ancien",
+      "pos": [
+        5,
+        5
+      ],
+      "dialog": "Bienvenue."
+    }
+  ],
+  "recipes": [],
+  "companion": {
+    "id": "comp",
+    "name": "Brume",
+    "color": "#4a80c0",
+    "attack": 8
+  },
+  "lore": [],
+  "version": 1
+}

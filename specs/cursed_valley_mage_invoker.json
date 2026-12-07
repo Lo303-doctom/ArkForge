@@ -1,0 +1,412 @@
+{
+  "version": 1,
+  "title": "Cursed Valley: Mage & Invoker",
+  "tagline": "Explorez une vallée maudite, maîtrisez la magie et invoquez des serviteurs pour vaincre les donjons labyrinthiques.",
+  "seed": 123456789,
+  "victory": "Defeat the Cursed Archon in the heart of the valley",
+  "world": {
+    "size": 460,
+    "baseColor": "#2b2b5f",
+    "fog": {
+      "color": "#000000",
+      "near": 70,
+      "far": 400
+    },
+    "biomes": [
+      {
+        "name": "Village",
+        "color": "#7a8c5a",
+        "props": "village",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 50,
+        "flat": 0.95
+      },
+      {
+        "name": "Cursed Vale",
+        "color": "#3a1f1f",
+        "props": "dead",
+        "propColor": "#4b0000",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 180,
+        "flat": 0.2
+      },
+      {
+        "name": "Bleak Forest",
+        "color": "#2f4f2f",
+        "props": "forest",
+        "propColor": "#228B22",
+        "center": [
+          -150,
+          120
+        ],
+        "radius": 130,
+        "flat": 0.3
+      },
+      {
+        "name": "Ashen Ruins",
+        "color": "#555555",
+        "props": "rock",
+        "propColor": "#777777",
+        "center": [
+          200,
+          -150
+        ],
+        "radius": 120,
+        "flat": 0.25
+      }
+    ],
+    "dungeon": {
+      "name": "Labyrinth of Echoes",
+      "center": [
+        200,
+        -150
+      ],
+      "radius": 40,
+      "color": "#5a2a2a",
+      "gateLevel": 6,
+      "floors": 4,
+      "rooms": 3,
+      "miniboss": {
+        "id": "miniboss",
+        "name": "Echoing Warden",
+        "level": 12,
+        "hp": 300,
+        "attack": 30,
+        "defense": 10,
+        "xp": 1200,
+        "color": "#aa5522",
+        "aggro": 18,
+        "loot": {
+          "gold": [
+            100,
+            200
+          ],
+          "items": [
+            "material_essence"
+          ],
+          "chance": 0.5
+        }
+      }
+    }
+  },
+  "startPosition": [
+    -5,
+    -5
+  ],
+  "player": {
+    "class": "mage",
+    "hp": 100,
+    "mp": 40,
+    "attack": 10,
+    "defense": 3
+  },
+  "npcs": [
+    {
+      "id": "npc_merchant",
+      "name": "Eldrin le Marchand",
+      "position": [
+        -20,
+        10
+      ],
+      "color": "#ffd700",
+      "role": "shop",
+      "dialogue": [
+        {
+          "id": "d_shop",
+          "text": "Que désirez-vous acheter ?",
+          "options": [
+            {
+              "text": "Voir les marchandises",
+              "next": null,
+              "action": "shop"
+            }
+          ]
+        }
+      ],
+      "shop": [
+        "staff_of_flames",
+        "robe_of_the_ancients",
+        "potion_mana"
+      ]
+    },
+    {
+      "id": "npc_sage",
+      "name": "Sage Alara",
+      "position": [
+        5,
+        -5
+      ],
+      "color": "#88ccff",
+      "role": "quest",
+      "dialogue": [
+        {
+          "id": "d_quest",
+          "text": "Les ténèbres s'étendent, aidez-moi à restaurer l'équilibre.",
+          "options": [
+            {
+              "text": "Accepter la quête",
+              "next": null
+            }
+          ]
+        }
+      ],
+      "shop": []
+    }
+  ],
+  "enemies": [
+    {
+      "id": "enemy_imp",
+      "name": "Imp Maudit",
+      "biome": "Bleak Forest",
+      "level": 5,
+      "hp": 80,
+      "attack": 12,
+      "defense": 2,
+      "xp": 50,
+      "color": "#884444",
+      "count": 10,
+      "aggro": 15,
+      "loot": {
+        "gold": [
+          5,
+          10
+        ],
+        "items": [
+          "material_herb"
+        ],
+        "chance": 0.8
+      }
+    },
+    {
+      "id": "enemy_wraith",
+      "name": "Wraith des Ruines",
+      "biome": "Ashen Ruins",
+      "level": 8,
+      "hp": 120,
+      "attack": 18,
+      "defense": 5,
+      "xp": 80,
+      "color": "#555555",
+      "count": 5,
+      "aggro": 18,
+      "ranged": true,
+      "loot": {
+        "gold": [
+          10,
+          20
+        ],
+        "items": [
+          "material_essence"
+        ],
+        "chance": 0.6
+      }
+    },
+    {
+      "id": "enemy_summoner",
+      "name": "Invocateur Maudit",
+      "biome": "Cursed Vale",
+      "level": 10,
+      "hp": 150,
+      "attack": 20,
+      "defense": 8,
+      "xp": 120,
+      "color": "#aa00ff",
+      "count": 3,
+      "aggro": 20,
+      "archetype": "invoker",
+      "loot": {
+        "gold": [
+          15,
+          30
+        ],
+        "items": [
+          "material_shard"
+        ],
+        "chance": 0.7
+      }
+    }
+  ],
+  "boss": {
+    "id": "boss",
+    "name": "Cursed Archon",
+    "level": 20,
+    "hp": 2000,
+    "attack": 50,
+    "defense": 20,
+    "xp": 5000,
+    "color": "#ff0000",
+    "scale": 1.5,
+    "drop": "artifact_cursed"
+  },
+  "quests": [
+    {
+      "id": "quest_1",
+      "name": "Les Runes Perdues",
+      "giver": "npc_sage",
+      "type": "collect",
+      "target": "material_shard",
+      "targetName": "Éclats d'Arcane",
+      "count": 3,
+      "rewardXp": 200,
+      "rewardGold": 100,
+      "rewardItem": "potion_mana",
+      "next": "quest_2",
+      "summary": "Collectez 3 éclats d'arcane dans la forêt maudite."
+    },
+    {
+      "id": "quest_2",
+      "name": "L'Invocation du Gardien",
+      "giver": "npc_sage",
+      "type": "kill",
+      "target": "miniboss",
+      "targetName": "Echoing Warden",
+      "count": 1,
+      "rewardXp": 500,
+      "rewardGold": 300,
+      "rewardItem": "staff_of_flames",
+      "next": "quest_3",
+      "summary": "Vaincre le gardien du premier donjon."
+    },
+    {
+      "id": "quest_3",
+      "name": "Le Cœur Maudit",
+      "giver": "npc_sage",
+      "type": "kill",
+      "target": "boss",
+      "targetName": "Cursed Archon",
+      "count": 1,
+      "rewardXp": 2000,
+      "rewardGold": 1000,
+      "rewardItem": "robe_of_the_ancients",
+      "next": null,
+      "summary": "Affrontez le Cursed Archon dans le Labyrinthe des Échos."
+    }
+  ],
+  "items": {
+    "material_essence": {
+      "name": "Essence Arcanique",
+      "type": "material",
+      "value": 5
+    },
+    "material_shard": {
+      "name": "Éclat d'Arcane",
+      "type": "material",
+      "value": 7
+    },
+    "material_herb": {
+      "name": "Herbe Maudite",
+      "type": "material",
+      "value": 3
+    },
+    "staff_of_flames": {
+      "name": "Bâton des Flammes",
+      "type": "weapon",
+      "attack": 25,
+      "value": 300
+    },
+    "robe_of_the_ancients": {
+      "name": "Robe des Anciens",
+      "type": "armor",
+      "defense": 15,
+      "value": 250
+    },
+    "potion_mana": {
+      "name": "Potion de Mana",
+      "type": "potion",
+      "mp": 30,
+      "value": 50
+    },
+    "key_labyrinth": {
+      "name": "Clé du Labyrinthe",
+      "type": "key",
+      "value": 0
+    },
+    "artifact_cursed": {
+      "name": "Artefact Maudit",
+      "type": "quest",
+      "value": 0
+    }
+  },
+  "recipes": [
+    {
+      "id": "recipe_staff",
+      "name": "Fabrication du Bâton des Flammes",
+      "inputs": {
+        "material_essence": 2,
+        "material_shard": 1
+      },
+      "output": "staff_of_flames"
+    },
+    {
+      "id": "recipe_robe",
+      "name": "Tissage de la Robe des Anciens",
+      "inputs": {
+        "material_essence": 1,
+        "material_herb": 2
+      },
+      "output": "robe_of_the_ancients"
+    },
+    {
+      "id": "recipe_mana_potion",
+      "name": "Distillation de Potion de Mana",
+      "inputs": {
+        "material_herb": 3
+      },
+      "output": "potion_mana"
+    }
+  ],
+  "companion": {
+    "id": "companion_familiar",
+    "name": "Esprit de Lune",
+    "color": "#00ffff",
+    "attack": 15,
+    "joinsAfterQuest": "quest_2"
+  },
+  "skills": [
+    {
+      "id": "skill_arcane_blast",
+      "name": "Explosion Arcanique",
+      "desc": "Déclenche une onde de feu magique.",
+      "mp": 5,
+      "damage": 20,
+      "radius": 2,
+      "color": "#aa00ff",
+      "maxRank": 4,
+      "level": 1,
+      "class": "mage"
+    },
+    {
+      "id": "skill_mana_surge",
+      "name": "Surge de Mana",
+      "desc": "Restaure rapidement du mana et des points de vie.",
+      "mp": 4,
+      "heal": 20,
+      "color": "#00aaff",
+      "maxRank": 4,
+      "level": 2,
+      "class": "mage"
+    },
+    {
+      "id": "skill_summon_familiar",
+      "name": "Invocation de Familiers",
+      "desc": "Invoque un esprit qui attaque les ennemis proches.",
+      "mp": 12,
+      "damage": 30,
+      "color": "#00ffcc",
+      "maxRank": 4,
+      "level": 4,
+      "class": "mage"
+    }
+  ],
+  "lore": [
+    "Autrefois, la Vallée de l'Ombre était un lieu de savoir où les mages étudiaient les arcanes les plus profonds.",
+    "Une malédiction ancienne a corrompu le cœur de la vallée, faisant surgir des créatures infernales et des échos de puissance.",
+    "Seul un mage capable d'invoquer et de maîtriser les esprits peut briser le sceau du Cursed Archon et restaurer la paix."
+  ]
+}

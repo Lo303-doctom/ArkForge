@@ -1,0 +1,440 @@
+{
+  "version": 1,
+  "title": "Cités Flottantes : L'Âge de la Vapeur",
+  "tagline": "Mystères dans les nuages, technologie à vapeur et aventures en solo",
+  "seed": 123456,
+  "victory": "Vaincre l'Aether Overlord et désactiver le Cœur du Moteur",
+  "world": {
+    "size": 460,
+    "baseColor": "#88aaff",
+    "fog": {
+      "color": "#cce0ff",
+      "near": 70,
+      "far": 400
+    },
+    "biomes": [
+      {
+        "name": "Village",
+        "color": "#7a8c5a",
+        "props": "village",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 50,
+        "flat": 0.95
+      },
+      {
+        "name": "SkyCity",
+        "color": "#b0c4de",
+        "props": "village|rock|lava",
+        "propColor": "#7f8c8d",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 80,
+        "flat": 0.2
+      },
+      {
+        "name": "CloudForest",
+        "color": "#a3d977",
+        "props": "forest|dead",
+        "propColor": "#5b8c5a",
+        "center": [
+          150,
+          120
+        ],
+        "radius": 70,
+        "flat": 0.6
+      },
+      {
+        "name": "StormPeak",
+        "color": "#6a5acd",
+        "props": "rock|lava",
+        "propColor": "#4b3b8f",
+        "center": [
+          -150,
+          -130
+        ],
+        "radius": 60,
+        "flat": 0.8
+      }
+    ],
+    "dungeon": {
+      "name": "Aether Engine Core",
+      "center": [
+        0,
+        0
+      ],
+      "radius": 30,
+      "color": "#ffcc00",
+      "gateLevel": 6,
+      "floors": 3,
+      "miniboss": {
+        "id": "miniboss",
+        "name": "Steam Golem",
+        "level": 8,
+        "hp": 350,
+        "attack": 45,
+        "defense": 20,
+        "xp": 1200,
+        "color": "#b8860b",
+        "aggro": 15,
+        "loot": {
+          "gold": [
+            80,
+            150
+          ],
+          "items": [
+            "steam_gear",
+            "cog"
+          ],
+          "chance": 0.5
+        }
+      }
+    }
+  },
+  "startPosition": [
+    5,
+    5
+  ],
+  "player": {
+    "hp": 100,
+    "mp": 40,
+    "attack": 10,
+    "defense": 3
+  },
+  "npcs": [
+    {
+      "id": "npc_gearsmith",
+      "name": "Mécanicien Arlo",
+      "position": [
+        10,
+        0
+      ],
+      "color": "#ff8800",
+      "role": "shop|quest",
+      "dialogue": [
+        {
+          "id": "d1",
+          "text": "Bienvenue, aventurier ! Un signal étrange résonne au-dessus de la ville, peux‑tu enquêter ?",
+          "options": [
+            {
+              "text": "Oui, je regarde ça",
+              "next": "quest_mysterious_signal",
+              "action": null
+            }
+          ]
+        }
+      ],
+      "shop": [
+        "steam_blade",
+        "cog_armor",
+        "steam_potion"
+      ]
+    },
+    {
+      "id": "npc_investigator",
+      "name": "Inspectrice Lyra",
+      "position": [
+        -10,
+        5
+      ],
+      "color": "#00aaff",
+      "role": "quest",
+      "dialogue": [
+        {
+          "id": "d2",
+          "text": "Nous avons besoin de ton aide pour comprendre ce signal. Parle d'abord à Arlo, il connaît les machines.",
+          "options": [
+            {
+              "text": "Je vais le voir",
+              "next": "quest_mysterious_signal",
+              "action": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npc_lorekeeper",
+      "name": "Chroniqueur Nox",
+      "position": [
+        -5,
+        -5
+      ],
+      "color": "#aa00ff",
+      "role": "lore",
+      "dialogue": [
+        {
+          "id": "d3",
+          "text": "Les cités flottantes ont été créées il y a cent ans grâce aux moteurs aéro‑propulsés. Mais le cœur du moteur montre des signes de corruption.",
+          "options": [
+            {
+              "text": "Merci pour l'information",
+              "next": null,
+              "action": null
+            }
+          ]
+        }
+      ],
+      "shop": []
+    }
+  ],
+  "enemies": [
+    {
+      "id": "sky_pirate",
+      "name": "Pirate des nuages",
+      "biome": "SkyCity",
+      "level": 4,
+      "hp": 120,
+      "attack": 18,
+      "defense": 5,
+      "xp": 120,
+      "color": "#ffdd55",
+      "count": 8,
+      "aggro": 12,
+      "loot": {
+        "gold": [
+          10,
+          20
+        ],
+        "items": [
+          "cog"
+        ],
+        "chance": 0.4
+      }
+    },
+    {
+      "id": "cloud_beast",
+      "name": "Bête des nuages",
+      "biome": "CloudForest",
+      "level": 5,
+      "hp": 150,
+      "attack": 22,
+      "defense": 8,
+      "xp": 150,
+      "color": "#88aa44",
+      "count": 6,
+      "aggro": 14,
+      "loot": {
+        "gold": [
+          15,
+          30
+        ],
+        "items": [
+          "steam_gear"
+        ],
+        "chance": 0.5
+      }
+    },
+    {
+      "id": "storm_elemental",
+      "name": "Élémentaire de tempête",
+      "biome": "StormPeak",
+      "level": 7,
+      "hp": 200,
+      "attack": 30,
+      "defense": 12,
+      "xp": 250,
+      "color": "#7777ff",
+      "count": 4,
+      "aggro": 16,
+      "ranged": true,
+      "loot": {
+        "gold": [
+          20,
+          40
+        ],
+        "items": [
+          "cog",
+          "steam_gear"
+        ],
+        "chance": 0.6
+      }
+    }
+  ],
+  "boss": {
+    "id": "boss",
+    "name": "Aether Overlord",
+    "level": 12,
+    "hp": 2000,
+    "attack": 70,
+    "defense": 30,
+    "xp": 5000,
+    "color": "#ff00ff",
+    "scale": 2.0,
+    "drop": "aether_crown"
+  },
+  "quests": [
+    {
+      "id": "quest_mysterious_signal",
+      "name": "Signal mystérieux",
+      "giver": "npc_investigator",
+      "type": "talk",
+      "target": "npc_gearsmith",
+      "count": 1,
+      "rewardXp": 200,
+      "rewardGold": 100,
+      "rewardItem": null,
+      "next": "quest_collect_gear",
+      "summary": "Enquêtez sur le signal étrange entendu au-dessus de la ville."
+    },
+    {
+      "id": "quest_collect_gear",
+      "name": "Récupérer des engrenages",
+      "giver": "npc_gearsmith",
+      "type": "collect",
+      "target": "steam_gear",
+      "count": 5,
+      "rewardXp": 300,
+      "rewardGold": 150,
+      "rewardItem": "cog_armor",
+      "next": "quest_enter_core",
+      "summary": "Collectez 5 engrenages à vapeur disséminés dans les biomes."
+    },
+    {
+      "id": "quest_enter_core",
+      "name": "Pénétrer le Cœur du Moteur",
+      "giver": "npc_investigator",
+      "type": "kill",
+      "target": "miniboss",
+      "targetName": "Steam Golem",
+      "count": 1,
+      "rewardXp": 800,
+      "rewardGold": 500,
+      "rewardItem": "steam_blade",
+      "next": "quest_defeat_boss",
+      "summary": "Affrontez le Golem de vapeur qui garde le moteur."
+    },
+    {
+      "id": "quest_defeat_boss",
+      "name": "Arrêter le Cataclysme",
+      "giver": "npc_investigator",
+      "type": "kill",
+      "target": "boss",
+      "targetName": "Aether Overlord",
+      "count": 1,
+      "rewardXp": 2000,
+      "rewardGold": 1000,
+      "rewardItem": "aether_crown",
+      "summary": "Vaincre l'Aether Overlord et sauver les cités flottantes."
+    }
+  ],
+  "items": {
+    "steam_blade": {
+      "name": "Lame à vapeur",
+      "type": "weapon",
+      "attack": 25,
+      "value": 150
+    },
+    "cog_armor": {
+      "name": "Armure à engrenages",
+      "type": "armor",
+      "defense": 20,
+      "value": 130
+    },
+    "steam_potion": {
+      "name": "Potion de vapeur",
+      "type": "potion",
+      "heal": 50,
+      "value": 40
+    },
+    "steam_gear": {
+      "name": "Engrenage à vapeur",
+      "type": "material",
+      "value": 10
+    },
+    "cog": {
+      "name": "Engrenage en fer",
+      "type": "material",
+      "value": 8
+    },
+    "aether_crown": {
+      "name": "Couronne d'Aether",
+      "type": "quest",
+      "value": 0
+    },
+    "gear_key": {
+      "name": "Clé du moteur",
+      "type": "key",
+      "value": 0
+    }
+  },
+  "recipes": [
+    {
+      "id": "recipe_steam_blade",
+      "name": "Fabrication Lame à vapeur",
+      "inputs": {
+        "steam_gear": 3,
+        "cog": 2
+      },
+      "output": "steam_blade"
+    },
+    {
+      "id": "recipe_cog_armor",
+      "name": "Fabrication Armure à engrenages",
+      "inputs": {
+        "cog": 5,
+        "steam_gear": 2
+      },
+      "output": "cog_armor"
+    },
+    {
+      "id": "recipe_steam_potion",
+      "name": "Fabrication Potion de vapeur",
+      "inputs": {
+        "steam_gear": 1,
+        "cog": 1
+      },
+      "output": "steam_potion"
+    }
+  ],
+  "companion": {
+    "id": "companion_automaton",
+    "name": "Automate d'Acier",
+    "color": "#aaaaaa",
+    "attack": 20,
+    "joinsAfterQuest": "quest_collect_gear"
+  },
+  "skills": [
+    {
+      "id": "skill_steam_burst",
+      "name": "Éclat de vapeur",
+      "desc": "Dégâts AoE de vapeur.",
+      "mp": 10,
+      "damage": 30,
+      "radius": 3,
+      "color": "#66ccff",
+      "maxRank": 3,
+      "level": 1
+    },
+    {
+      "id": "skill_repair",
+      "name": "Réparation",
+      "desc": "Restaure des points de vie.",
+      "mp": 8,
+      "heal": 40,
+      "color": "#33aa33",
+      "maxRank": 2,
+      "level": 2
+    },
+    {
+      "id": "skill_overload",
+      "name": "Surcharge",
+      "desc": "Grande zone de dégâts.",
+      "mp": 20,
+      "damage": 60,
+      "radius": 5,
+      "color": "#ff6600",
+      "maxRank": 1,
+      "level": 5
+    }
+  ],
+  "lore": [
+    "Les cités flottantes sont maintenues en l'air par d'immenses moteurs à vapeur, appelés Cœurs d'Aether.",
+    "Les ingénieurs de l'Âge d'Or ont découvert comment canaliser l'énergie des nuages pour alimenter la technologie.",
+    "Une mystérieuse corruption commence à faire vaciller les plateformes, menaçant de faire tomber les cités dans le néant."
+  ]
+}

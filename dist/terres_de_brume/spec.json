@@ -1,0 +1,527 @@
+{
+  "version": 1,
+  "title": "Terres de Brume",
+  "tagline": "Un RPG médiéval où la brume cache mystères et dangers.",
+  "seed": 123456,
+  "victory": "Vaincre le Seigneur des Brumes et restaurer la clarté.",
+  "world": {
+    "size": 460,
+    "baseColor": "#2b3b4f",
+    "fog": {
+      "color": "#8899aa",
+      "near": 70,
+      "far": 400
+    },
+    "biomes": [
+      {
+        "name": "Village",
+        "color": "#7a8c5a",
+        "props": "village",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 50,
+        "flat": 0.95
+      },
+      {
+        "name": "Forêt Brumeuse",
+        "color": "#4a6b5c",
+        "props": "forest|rock",
+        "propColor": "#5c7d6f",
+        "center": [
+          -150,
+          -100
+        ],
+        "radius": 120,
+        "flat": 0.2
+      },
+      {
+        "name": "Marais Hanté",
+        "color": "#3a2e3d",
+        "props": "dead|rock|village",
+        "propColor": "#5d4b5e",
+        "center": [
+          100,
+          80
+        ],
+        "radius": 130,
+        "flat": 0.1
+      },
+      {
+        "name": "Monts de Givre",
+        "color": "#a0c0e0",
+        "props": "snow|rock",
+        "propColor": "#c0d8f0",
+        "center": [
+          -200,
+          200
+        ],
+        "radius": 100,
+        "flat": 0.3
+      }
+    ],
+    "dungeon": {
+      "name": "Ruines de Brume",
+      "center": [
+        120,
+        -150
+      ],
+      "radius": 30,
+      "color": "#6b4e5a",
+      "gateLevel": 6,
+      "floors": 3,
+      "rooms": 2,
+      "miniboss": {
+        "id": "miniboss",
+        "name": "Gardien des Échos",
+        "level": 12,
+        "hp": 250,
+        "attack": 30,
+        "defense": 15,
+        "xp": 800,
+        "color": "#aa3366",
+        "aggro": 20,
+        "loot": {
+          "gold": [
+            50,
+            100
+          ],
+          "items": [
+            "echo_shard"
+          ],
+          "chance": 0.5
+        }
+      }
+    }
+  },
+  "startPosition": [
+    -10,
+    5
+  ],
+  "player": {
+    "class": "mage",
+    "hp": 100,
+    "mp": 40,
+    "attack": 10,
+    "defense": 3
+  },
+  "npcs": [
+    {
+      "id": "elder_lys",
+      "name": "Elder Lys",
+      "position": [
+        -20,
+        10
+      ],
+      "color": "#ffddaa",
+      "role": "quest",
+      "dialogue": [
+        {
+          "id": "greeting",
+          "text": "Bienvenue, aventurier. La brume étouffe nos terres. Peux‑tu nous aider ?",
+          "options": [
+            {
+              "text": "Oui, que faire ?",
+              "next": "quest_offer",
+              "action": null
+            },
+            {
+              "text": "Non, je passe.",
+              "next": null,
+              "action": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "merchant_rune",
+      "name": "Rune le Marchand",
+      "position": [
+        5,
+        -5
+      ],
+      "color": "#ffd700",
+      "role": "shop",
+      "dialogue": [
+        {
+          "id": "welcome",
+          "text": "Bonjour ! J’ai ce qu’il vous faut pour affronter la brume.",
+          "options": [
+            {
+              "text": "Voir les marchandises",
+              "next": null,
+              "action": "shop"
+            }
+          ]
+        }
+      ],
+      "shop": [
+        "iron_sword",
+        "healing_potion",
+        "leather_armor"
+      ]
+    },
+    {
+      "id": "scribe_ara",
+      "name": "Scribe Ara",
+      "position": [
+        0,
+        0
+      ],
+      "color": "#aabbcc",
+      "role": "lore",
+      "dialogue": [
+        {
+          "id": "lore1",
+          "text": "Les Terres de Brume étaient autrefois éclatantes, mais un voile obscur les a englouties.",
+          "options": [
+            {
+              "text": "En savoir plus",
+              "next": null,
+              "action": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "enemies": [
+    {
+      "id": "spectre_forest",
+      "name": "Spectre de Brume",
+      "biome": "Forêt Brumeuse",
+      "level": 5,
+      "hp": 80,
+      "attack": 15,
+      "defense": 5,
+      "xp": 100,
+      "color": "#8899aa",
+      "count": 12,
+      "aggro": 18,
+      "loot": {
+        "gold": [
+          10,
+          20
+        ],
+        "items": [
+          "brume_essence"
+        ],
+        "chance": 0.8
+      }
+    },
+    {
+      "id": "swamp_wraith",
+      "name": "Wraith of the Swamp",
+      "biome": "Marais Hanté",
+      "level": 7,
+      "hp": 120,
+      "attack": 20,
+      "defense": 8,
+      "xp": 150,
+      "color": "#6a5b7c",
+      "count": 8,
+      "aggro": 20,
+      "ranged": true,
+      "loot": {
+        "gold": [
+          15,
+          30
+        ],
+        "items": [
+          "swamp_essence"
+        ],
+        "chance": 0.7
+      }
+    },
+    {
+      "id": "golem_ice",
+      "name": "Golem de Givre",
+      "biome": "Monts de Givre",
+      "level": 9,
+      "hp": 200,
+      "attack": 25,
+      "defense": 12,
+      "xp": 250,
+      "color": "#c0e0ff",
+      "count": 5,
+      "aggro": 22,
+      "loot": {
+        "gold": [
+          30,
+          60
+        ],
+        "items": [
+          "ice_core"
+        ],
+        "chance": 0.5
+      }
+    }
+  ],
+  "boss": {
+    "id": "boss",
+    "name": "Seigneur des Brumes",
+    "level": 15,
+    "hp": 800,
+    "attack": 40,
+    "defense": 20,
+    "xp": 3000,
+    "color": "#552233",
+    "scale": 1.5,
+    "drop": "brume_crown"
+  },
+  "quests": [
+    {
+      "id": "quest1",
+      "name": "Purifier la Forêt",
+      "giver": "elder_lys",
+      "type": "kill",
+      "target": "spectre_forest",
+      "targetName": "Spectre de Brume",
+      "count": 8,
+      "rewardXp": 300,
+      "rewardGold": 120,
+      "rewardItem": "mystic_herb",
+      "next": "quest2",
+      "summary": "Éliminer les spectres qui corrompent la forêt."
+    },
+    {
+      "id": "quest2",
+      "name": "Récupérer les Relics",
+      "giver": "elder_lys",
+      "type": "collect",
+      "target": "item",
+      "targetName": "Relique de l'Aube",
+      "count": 3,
+      "rewardXp": 400,
+      "rewardGold": 150,
+      "rewardItem": "brume_key",
+      "next": "quest3",
+      "summary": "Collecter les reliques dans le Marais Hanté."
+    },
+    {
+      "id": "quest3",
+      "name": "Choix du Marais",
+      "giver": "elder_lys",
+      "type": "kill",
+      "target": "swamp_wraith",
+      "targetName": "Wraith of the Swamp",
+      "count": 5,
+      "rewardXp": 500,
+      "rewardGold": 200,
+      "rewardItem": "swamp_essence",
+      "branches": {
+        "prompt": "Dois‑je brûler le marais ou le purifier ?",
+        "options": [
+          {
+            "label": "Brûler le marais",
+            "goal": {
+              "target": "swamp_wraith",
+              "count": 5
+            },
+            "reward": {
+              "gold": 250,
+              "xp": 600
+            },
+            "text": "Le feu consumera les esprits, mais la terre sera brûlée."
+          },
+          {
+            "label": "Purifier le marais",
+            "goal": {
+              "target": "swamp_wraith",
+              "count": 5
+            },
+            "reward": {
+              "gold": 300,
+              "xp": 650
+            },
+            "text": "Une purification lente mais préservera le sol."
+          }
+        ]
+      },
+      "next": "quest4",
+      "summary": "Éliminer les wraiths du marais selon votre choix."
+    },
+    {
+      "id": "quest4",
+      "name": "Affronter le Seigneur des Brumes",
+      "giver": "elder_lys",
+      "type": "kill",
+      "target": "boss",
+      "targetName": "Seigneur des Brumes",
+      "count": 1,
+      "rewardXp": 2000,
+      "rewardGold": 1000,
+      "rewardItem": "brume_crown",
+      "next": null,
+      "summary": "Vaincre le boss dans les Ruines de Brume."
+    }
+  ],
+  "items": {
+    "iron_sword": {
+      "name": "Épée en Fer",
+      "type": "weapon",
+      "attack": 12,
+      "value": 100
+    },
+    "leather_armor": {
+      "name": "Armure de Cuir",
+      "type": "armor",
+      "defense": 8,
+      "value": 80
+    },
+    "healing_potion": {
+      "name": "Potion de Soin",
+      "type": "potion",
+      "heal": 50,
+      "value": 30
+    },
+    "mystic_herb": {
+      "name": "Herbe Mystique",
+      "type": "material",
+      "value": 10
+    },
+    "brume_key": {
+      "name": "Clé de Brume",
+      "type": "key",
+      "value": 0
+    },
+    "brume_crown": {
+      "name": "Couronne de Brume",
+      "type": "quest",
+      "value": 0
+    },
+    "relic_dawn": {
+      "name": "Relique de l'Aube",
+      "type": "quest",
+      "value": 0
+    },
+    "brume_essence": {
+      "name": "Essence de Brume",
+      "type": "material",
+      "value": 5
+    },
+    "swamp_essence": {
+      "name": "Essence du Marais",
+      "type": "material",
+      "value": 5
+    },
+    "ice_core": {
+      "name": "Noyau de Glace",
+      "type": "material",
+      "value": 7
+    },
+    "echo_shard": {
+      "name": "Fragment d'Écho",
+      "type": "material",
+      "value": 12
+    },
+    "iron_ingot": {
+      "name": "Lingot de Fer",
+      "type": "material",
+      "value": 15
+    },
+    "leather": {
+      "name": "Cuir",
+      "type": "material",
+      "value": 8
+    },
+    "mystic_staff": {
+      "name": "Bâton Mystique",
+      "type": "weapon",
+      "attack": 18,
+      "value": 250
+    },
+    "mystic_robe": {
+      "name": "Robe Mystique",
+      "type": "armor",
+      "defense": 12,
+      "value": 200
+    },
+    "elixir_of_mana": {
+      "name": "Élixir de Mana",
+      "type": "potion",
+      "mp": 40,
+      "value": 50
+    }
+  },
+  "recipes": [
+    {
+      "id": "recipe_staff",
+      "name": "Fabrication du Bâton Mystique",
+      "inputs": {
+        "iron_ingot": 2,
+        "brume_essence": 3
+      },
+      "output": "mystic_staff"
+    },
+    {
+      "id": "recipe_robe",
+      "name": "Tissage de la Robe Mystique",
+      "inputs": {
+        "leather": 4,
+        "brume_essence": 2
+      },
+      "output": "mystic_robe"
+    },
+    {
+      "id": "recipe_elixir",
+      "name": "Préparation d'Élixir de Mana",
+      "inputs": {
+        "mystic_herb": 2,
+        "swamp_essence": 1
+      },
+      "output": "elixir_of_mana"
+    }
+  ],
+  "companion": {
+    "id": "spirit_fox",
+    "name": "Renard des Brumes",
+    "color": "#aa8866",
+    "attack": 8,
+    "joinsAfterQuest": "quest2"
+  },
+  "skills": [
+    {
+      "id": "arcane_blast",
+      "name": "Explosion Arcanique",
+      "desc": "Une onde de feu magique inflige des dégâts à tous les ennemis proches.",
+      "mp": 10,
+      "damage": 25,
+      "radius": 3,
+      "color": "#aa33ff",
+      "maxRank": 4,
+      "level": 1,
+      "class": "mage"
+    },
+    {
+      "id": "mana_shield",
+      "name": "Bouclier de Mana",
+      "desc": "Restaure du mana à l'utilisateur.",
+      "mp": 8,
+      "heal": 30,
+      "color": "#33aaff",
+      "maxRank": 3,
+      "level": 3,
+      "class": "mage"
+    },
+    {
+      "id": "storm_of_mists",
+      "name": "Tempête de Brume",
+      "desc": "Une puissante zone qui inflige des dégâts massifs.",
+      "mp": 25,
+      "damage": 60,
+      "radius": 5,
+      "color": "#777777",
+      "maxRank": 2,
+      "level": 8,
+      "class": "mage"
+    }
+  ],
+  "lore": [
+    "Autrefois, les Terres de Brume étaient baignées de lumière solaire, les villages prospéraient sous les cieux clairs.",
+    "Un ancien artefact, le Cœur de Brume, a été corrompu, libérant une obscurité qui s’est répandue comme un voile épais.",
+    "Seul un aventurier maîtrisant les arcanes pourra percer le mystère et restaurer la clarté du monde."
+  ]
+}

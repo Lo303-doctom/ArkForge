@@ -1,0 +1,487 @@
+{
+  "version": 1,
+  "title": "Cités Flottantes : L'Âme du Vapeur",
+  "tagline": "Mystère, intrigue et machines à vapeur géantes au-dessus des nuages",
+  "seed": 123456,
+  "victory": "Vaincre l'Aether Overlord et restaurer le cœur du moteur éternel",
+  "world": {
+    "size": 460,
+    "baseColor": "#87CEEB",
+    "fog": {
+      "color": "#B0E0E6",
+      "near": 70,
+      "far": 400
+    },
+    "biomes": [
+      {
+        "name": "Village",
+        "color": "#7a8c5a",
+        "props": "village",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 50,
+        "flat": 0.95
+      },
+      {
+        "name": "SkyCity",
+        "color": "#A0C4FF",
+        "props": "village|rock",
+        "propColor": "#555555",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 120,
+        "flat": 0.2
+      },
+      {
+        "name": "CloudForest",
+        "color": "#C8E6C9",
+        "props": "forest|snow",
+        "propColor": "#2E8B57",
+        "center": [
+          200,
+          -150
+        ],
+        "radius": 100,
+        "flat": 0.1
+      },
+      {
+        "name": "SteamCanyon",
+        "color": "#D3A15D",
+        "props": "rock|lava",
+        "propColor": "#8B4513",
+        "center": [
+          -180,
+          200
+        ],
+        "radius": 120,
+        "flat": 0.0
+      }
+    ],
+    "dungeon": {
+      "name": "Aether Engine Core",
+      "center": [
+        0,
+        0
+      ],
+      "radius": 30,
+      "color": "#FFAA00",
+      "gateLevel": 6,
+      "floors": 3,
+      "miniboss": {
+        "id": "miniboss",
+        "name": "Steam Sentinel",
+        "level": 12,
+        "hp": 400,
+        "attack": 35,
+        "defense": 15,
+        "xp": 800,
+        "color": "#FF4500",
+        "aggro": 20,
+        "loot": {
+          "gold": [
+            80,
+            120
+          ],
+          "items": [
+            "steam_core"
+          ],
+          "chance": 0.5
+        }
+      }
+    }
+  },
+  "startPosition": [
+    -10,
+    5
+  ],
+  "player": {
+    "hp": 100,
+    "mp": 40,
+    "attack": 10,
+    "defense": 3
+  },
+  "npcs": [
+    {
+      "id": "npc_gear",
+      "name": "Maître Gearhart",
+      "position": [
+        -5,
+        2
+      ],
+      "color": "#FFD700",
+      "role": "quest",
+      "dialogue": [
+        {
+          "id": "d1",
+          "text": "Bonjour, aventurier! Le grand moteur a besoin d'engrenages manquants. Pouvez-vous les récupérer?",
+          "options": [
+            {
+              "text": "Oui, je les chercherai",
+              "next": "d2",
+              "action": null
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "text": "Ramassez 5 fragments d'engrenage dans les cités flottantes.",
+          "options": [
+            {
+              "text": "Commencer la quête",
+              "next": null,
+              "action": "quest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "npc_shop",
+      "name": "Vendeuse Cogs",
+      "position": [
+        10,
+        -3
+      ],
+      "color": "#8A2BE2",
+      "role": "shop",
+      "dialogue": [
+        {
+          "id": "s1",
+          "text": "Bienvenue à la boutique de pièces! Que désirez-vous?",
+          "options": [
+            {
+              "text": "Voir les objets",
+              "next": null,
+              "action": "shop"
+            }
+          ]
+        }
+      ],
+      "shop": [
+        "steam_pistol",
+        "steam_armor",
+        "healing_steam"
+      ]
+    },
+    {
+      "id": "npc_lore",
+      "name": "Archiviste Nimbus",
+      "position": [
+        30,
+        40
+      ],
+      "color": "#00CED1",
+      "role": "lore",
+      "dialogue": [
+        {
+          "id": "l1",
+          "text": "Les cités flottantes ont été créées par les ingénieurs d'Aether il y a des siècles, alimentées par d'immenses machines à vapeur...",
+          "options": [
+            {
+              "text": "Merci",
+              "next": null,
+              "action": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "enemies": [
+    {
+      "id": "enemy_airship_pirate",
+      "name": "Pirate des nuages",
+      "biome": "SkyCity",
+      "level": 5,
+      "hp": 120,
+      "attack": 15,
+      "defense": 5,
+      "xp": 80,
+      "color": "#FF7F50",
+      "count": 10,
+      "aggro": 12,
+      "eliteChance": 0.12,
+      "loot": {
+        "gold": [
+          10,
+          20
+        ],
+        "items": [
+          "cog_shard"
+        ],
+        "chance": 0.3
+      }
+    },
+    {
+      "id": "enemy_gear_golem",
+      "name": "Golem d'Engrenage",
+      "biome": "SteamCanyon",
+      "level": 8,
+      "hp": 250,
+      "attack": 25,
+      "defense": 10,
+      "xp": 150,
+      "color": "#A52A2A",
+      "count": 6,
+      "aggro": 15,
+      "eliteChance": 0.12,
+      "loot": {
+        "gold": [
+          30,
+          50
+        ],
+        "items": [
+          "steam_gear"
+        ],
+        "chance": 0.4
+      }
+    },
+    {
+      "id": "enemy_cloud_wisp",
+      "name": "Brume Éthérée",
+      "biome": "CloudForest",
+      "level": 4,
+      "hp": 80,
+      "attack": 12,
+      "defense": 3,
+      "xp": 70,
+      "color": "#87CEFA",
+      "count": 12,
+      "aggro": 10,
+      "ranged": true,
+      "eliteChance": 0.12,
+      "loot": {
+        "gold": [
+          5,
+          15
+        ],
+        "items": [
+          "etheric_essence"
+        ],
+        "chance": 0.2
+      }
+    }
+  ],
+  "boss": {
+    "id": "boss",
+    "name": "Aether Overlord",
+    "level": 20,
+    "hp": 2500,
+    "attack": 80,
+    "defense": 30,
+    "xp": 2000,
+    "color": "#4B0082",
+    "scale": 1.5,
+    "drop": "aether_crown"
+  },
+  "quests": [
+    {
+      "id": "q1",
+      "name": "Le Cadran Manquant",
+      "giver": "npc_gear",
+      "type": "collect",
+      "target": "steam_gear",
+      "targetName": "Engrenage de vapeur",
+      "count": 5,
+      "rewardXp": 200,
+      "rewardGold": 150,
+      "rewardItem": "gear_key",
+      "next": "q2",
+      "summary": "Récupérer 5 engrenages de vapeur dispersés dans les cités."
+    },
+    {
+      "id": "q2",
+      "name": "Le Secret du Cœur",
+      "giver": "npc_gear",
+      "type": "talk",
+      "target": "npc_lore",
+      "targetName": "Archiviste Nimbus",
+      "count": 1,
+      "rewardXp": 250,
+      "rewardGold": 200,
+      "rewardItem": null,
+      "next": "q3",
+      "summary": "Obtenir les légendes anciennes auprès de l'Archiviste."
+    },
+    {
+      "id": "q3",
+      "name": "L'Âme du Moteur",
+      "giver": "npc_gear",
+      "type": "kill",
+      "target": "miniboss",
+      "targetName": "Steam Sentinel",
+      "count": 1,
+      "rewardXp": 500,
+      "rewardGold": 400,
+      "rewardItem": "engine_core",
+      "next": "q4",
+      "summary": "Vaincre le Sentinel qui garde le noyau du moteur."
+    },
+    {
+      "id": "q4",
+      "name": "Le Cœur d'Aether",
+      "giver": "npc_gear",
+      "type": "kill",
+      "target": "boss",
+      "targetName": "Aether Overlord",
+      "count": 1,
+      "rewardXp": 1000,
+      "rewardGold": 800,
+      "rewardItem": "aether_crown",
+      "next": null,
+      "summary": "Affronter le souverain du ciel et restaurer l'équilibre."
+    }
+  ],
+  "items": {
+    "steam_gear": {
+      "name": "Engrenage de vapeur",
+      "type": "material",
+      "value": 5
+    },
+    "cog_shard": {
+      "name": "Fragment d'engrenage",
+      "type": "material",
+      "value": 3
+    },
+    "aether_steel": {
+      "name": "Acier d'Aether",
+      "type": "material",
+      "value": 10
+    },
+    "etheric_essence": {
+      "name": "Essence éthérée",
+      "type": "material",
+      "value": 8
+    },
+    "gear_key": {
+      "name": "Clé d'Engrenage",
+      "type": "quest",
+      "value": 0
+    },
+    "engine_core": {
+      "name": "Noyau du Moteur",
+      "type": "quest",
+      "value": 0
+    },
+    "aether_crown": {
+      "name": "Couronne d'Aether",
+      "type": "quest",
+      "value": 0
+    },
+    "steam_pistol": {
+      "name": "Pistolet à vapeur",
+      "type": "weapon",
+      "attack": 18,
+      "value": 50
+    },
+    "steam_armor": {
+      "name": "Armure à vapeur",
+      "type": "armor",
+      "defense": 12,
+      "value": 70
+    },
+    "healing_steam": {
+      "name": "Potion de vapeur curative",
+      "type": "potion",
+      "heal": 50,
+      "value": 30
+    },
+    "gear_sword": {
+      "name": "Épée d'engrenage",
+      "type": "weapon",
+      "attack": 25,
+      "value": 80
+    },
+    "steam_shield": {
+      "name": "Bouclier de vapeur",
+      "type": "armor",
+      "defense": 15,
+      "value": 90
+    },
+    "mana_steam": {
+      "name": "Elixir de vapeur",
+      "type": "potion",
+      "mp": 30,
+      "value": 40
+    }
+  },
+  "recipes": [
+    {
+      "id": "recipe_gear_sword",
+      "name": "Fabrication Épée d'engrenage",
+      "inputs": {
+        "steam_gear": 3,
+        "cog_shard": 2
+      },
+      "output": "gear_sword"
+    },
+    {
+      "id": "recipe_steam_armor",
+      "name": "Fabrication Armure à vapeur",
+      "inputs": {
+        "steam_gear": 2,
+        "aether_steel": 1
+      },
+      "output": "steam_armor"
+    },
+    {
+      "id": "recipe_healing_steam",
+      "name": "Potion de vapeur curative",
+      "inputs": {
+        "etheric_essence": 2,
+        "cog_shard": 1
+      },
+      "output": "healing_steam"
+    }
+  ],
+  "companion": {
+    "id": "companion_automaton",
+    "name": "Automate d'Acier",
+    "color": "#CCCCCC",
+    "attack": 20,
+    "joinsAfterQuest": "q2"
+  },
+  "skills": [
+    {
+      "id": "skill_steam_blast",
+      "name": "Explosion de vapeur",
+      "desc": "Inflige des dégâts de zone avec la vapeur.",
+      "mp": 10,
+      "damage": 30,
+      "radius": 3,
+      "color": "#00BFFF",
+      "maxRank": 3,
+      "level": 1
+    },
+    {
+      "id": "skill_steam_heal",
+      "name": "Vapeur curative",
+      "desc": "Restaure des points de vie.",
+      "mp": 8,
+      "heal": 40,
+      "color": "#7FFFD4",
+      "maxRank": 2,
+      "level": 2
+    },
+    {
+      "id": "skill_aether_wave",
+      "name": "Onde d'Aether",
+      "desc": "Grande zone d'attaque qui pousse les ennemis.",
+      "mp": 20,
+      "damage": 50,
+      "radius": 5,
+      "color": "#8A2BE2",
+      "maxRank": 1,
+      "level": 5
+    }
+  ],
+  "lore": [
+    "Les cités flottantes dérivent au gré des courants aériens, soutenues par d'immenses moteurs à vapeur.",
+    "Chaque cité possède son propre conseil d'ingénieurs, mais un mystère plane sur la perte du cœur du moteur central.",
+    "Les machines à vapeur géantes, appelées Aether Engines, sont la source de toute vie dans le ciel."
+  ]
+}

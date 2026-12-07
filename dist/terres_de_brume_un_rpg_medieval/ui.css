@@ -1,0 +1,143 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000;
+  font-family: Georgia, 'Times New Roman', serif; color: #ece5d3; }
+canvas.webgl { display: block; }
+
+#vignette {
+  position: fixed; inset: 0; z-index: 5; pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgba(2,4,9,.55) 100%),
+    linear-gradient(180deg, rgba(2,4,9,.25) 0%, transparent 12%, transparent 88%, rgba(2,4,9,.35) 100%);
+}
+
+#title-screen {
+  position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px; text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(70,100,160,.25), transparent 60%),
+    radial-gradient(ellipse at center, #131c2c 0%, #04060b 78%);
+  padding: 24px;
+}
+#title-screen::before {
+  content: ''; position: absolute; inset: 18px; pointer-events: none;
+  border: 1px solid rgba(176,146,72,.4); border-radius: 4px;
+}
+#title-screen h1 {
+  font-size: 3.2rem; letter-spacing: 4px; font-weight: 500;
+  background: linear-gradient(180deg, #f4e6b8 20%, #d4b050 55%, #8a6a24 90%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 0 40px rgba(212,176,80,.25);
+}
+#game-tagline { font-style: italic; color: #9db2c9; max-width: 640px; }
+#lore { max-width: 620px; color: #7d8ea3; font-size: .9rem; line-height: 1.6; white-space: pre-line; margin-top: 18px; }
+button {
+  background: linear-gradient(180deg, #2b3d55, #182336); color: #ece5d3;
+  border: 1px solid #6a5a32; padding: 10px 30px; font-size: 1rem; cursor: pointer;
+  border-radius: 3px; letter-spacing: 2px; font-family: inherit;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 2px 8px rgba(0,0,0,.5);
+}
+button:hover { background: linear-gradient(180deg, #3d5478, #243650); border-color: #d4b050; }
+
+#hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+#stats { position: absolute; top: 14px; left: 14px; width: 264px; }
+.bar {
+  position: relative; height: 19px; background: rgba(4,7,14,.72);
+  border: 1px solid #6a5a32; border-radius: 2px; margin-bottom: 5px; overflow: hidden;
+  box-shadow: 0 1px 6px rgba(0,0,0,.6), inset 0 0 8px rgba(0,0,0,.6);
+}
+.bar::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.14), transparent 45%, rgba(0,0,0,.28));
+}
+.bar.xp { height: 9px; }
+.fill { height: 100%; transition: width .2s; }
+.fill.hp { background: linear-gradient(90deg, #6e1420, #b03040 70%, #d45050); box-shadow: 0 0 12px rgba(200,50,60,.45); }
+.fill.mp { background: linear-gradient(90deg, #1c2c78, #3050c0 70%, #5070d4); box-shadow: 0 0 12px rgba(60,90,210,.4); }
+.fill.xp { background: linear-gradient(90deg, #8a6a1c, #c8a038 70%, #e8c868); }
+.fill.boss { background: linear-gradient(90deg, #5a1030, #a03060 70%, #d05088); box-shadow: 0 0 14px rgba(200,60,110,.5); }
+.bar span { position: absolute; inset: 0; text-align: center; font-size: 11px; line-height: 19px; text-shadow: 0 1px 2px #000; }
+#level-gold { font-size: 13px; color: #e6dcc2; letter-spacing: 1px; text-shadow: 0 1px 3px #000; }
+
+#quest-tracker { position: absolute; top: 14px; right: 204px; max-width: 340px; text-align: right; }
+#quest-tracker .q {
+  background: linear-gradient(90deg, rgba(6,10,18,.55), rgba(6,10,18,.8));
+  border-right: 2px solid #b09248; padding: 7px 12px; margin-bottom: 5px; font-size: 13px;
+  border-radius: 2px 0 0 2px; box-shadow: 0 1px 5px rgba(0,0,0,.5);
+}
+#quest-tracker .q b { color: #e0c474; letter-spacing: 1px; }
+#quest-tracker .q.done { border-right-color: #4a9858; opacity: .7; }
+
+#minimap {
+  position: absolute; top: 14px; right: 14px; border-radius: 50%;
+  border: 2px solid #6a5a32; box-shadow: 0 0 0 1px #1a1408, 0 2px 12px rgba(0,0,0,.7), inset 0 0 14px rgba(0,0,0,.6);
+}
+#controls-help {
+  position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+  font-size: 12px; color: #97a5ba; background: rgba(4,8,15,.55);
+  padding: 5px 16px; border-radius: 12px; white-space: nowrap; border: 1px solid rgba(106,90,50,.35);
+}
+
+#toasts { position: absolute; bottom: 90px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.toast {
+  background: linear-gradient(180deg, rgba(14,20,34,.92), rgba(8,12,22,.92));
+  border: 1px solid #5a6a8a; padding: 8px 22px; border-radius: 3px; font-size: 14px;
+  letter-spacing: .5px; box-shadow: 0 2px 10px rgba(0,0,0,.6);
+  animation: toast-in .25s ease, toast-out .5s ease 2.8s forwards;
+}
+.toast.gold { border-color: #b09248; color: #f0dc9a; box-shadow: 0 0 16px rgba(176,146,72,.25), 0 2px 10px rgba(0,0,0,.6); }
+.toast.quest { border-color: #8a6a24; }
+.toast.danger { border-color: #a03030; color: #e8a0a0; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes toast-out { to { opacity: 0; transform: translateY(-8px); } }
+
+#boss-bar { position: absolute; top: 58px; left: 50%; transform: translateX(-50%); width: 440px; text-align: center; }
+#boss-name {
+  font-size: 16px; letter-spacing: 3px; color: #e8a8c0; text-shadow: 0 1px 4px #000;
+  margin-bottom: 5px; font-variant: small-caps;
+}
+
+#dialogue {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); width: min(680px, 92vw);
+  background: linear-gradient(180deg, rgba(10,15,27,.96), rgba(6,9,17,.96));
+  border: 1px solid #6a5a32; border-radius: 4px; padding: 18px 24px; pointer-events: auto;
+  box-shadow: 0 4px 24px rgba(0,0,0,.7), inset 0 0 30px rgba(0,0,0,.4);
+}
+#dlg-name { color: #e0c474; letter-spacing: 2px; font-variant: small-caps; margin-bottom: 8px; }
+#dlg-text { line-height: 1.55; margin-bottom: 14px; white-space: pre-line; }
+#dlg-options { display: flex; flex-direction: column; gap: 6px; }
+#dlg-options button { text-align: left; padding: 8px 14px; font-size: .92rem; }
+#dlg-options button:hover { border-color: #d4b050; }
+
+#inventory, #questlog, #skills, #craft {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: min(520px, 92vw); max-height: 70vh;
+  overflow-y: auto; background: linear-gradient(180deg, rgba(10,15,27,.96), rgba(6,9,17,.96));
+  border: 1px solid #6a5a32; border-radius: 4px; padding: 22px; pointer-events: auto;
+  box-shadow: 0 4px 24px rgba(0,0,0,.7), inset 0 0 30px rgba(0,0,0,.4);
+}
+#inventory h2, #questlog h2, #skills h2, #craft h2 {
+  margin-bottom: 14px; color: #e0c474; letter-spacing: 3px; font-variant: small-caps; font-weight: 500;
+  border-bottom: 1px solid rgba(176,146,72,.35); padding-bottom: 8px;
+}
+button:disabled { opacity: 0.35; cursor: default; }
+button:disabled:hover { background: linear-gradient(180deg, #2b3d55, #182336); border-color: #6a5a32; }
+.inv-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 10px; border-bottom: 1px solid rgba(60,70,95,.35); font-size: 14px; gap: 10px; }
+.inv-item small { color: #8b9ab0; }
+.inv-item button { padding: 4px 14px; font-size: .8rem; }
+.quest-entry { margin-bottom: 14px; font-size: 14px; }
+.quest-entry b { color: #e0c474; }
+.quest-entry.done b { color: #5aa868; }
+.quest-entry .obj { color: #9db2c9; }
+
+#interact-hint {
+  position: absolute; bottom: 150px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(14,20,34,.9), rgba(8,12,22,.9));
+  border: 1px solid #b09248; color: #f0dc9a; padding: 6px 18px; border-radius: 3px;
+  font-size: 14px; letter-spacing: 1px; box-shadow: 0 0 18px rgba(176,146,72,.2);
+}
+
+#death-screen, #victory-screen {
+  position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  background: radial-gradient(ellipse at center, rgba(10,6,10,.88), rgba(3,4,7,.96)); text-align: center;
+}
+#death-screen h2 { color: #c05050; font-size: 2.6rem; letter-spacing: 4px; font-variant: small-caps; }
+#victory-screen h2 { color: #d4b050; font-size: 2.6rem; letter-spacing: 4px; font-variant: small-caps; text-shadow: 0 0 40px rgba(212,176,80,.5); }

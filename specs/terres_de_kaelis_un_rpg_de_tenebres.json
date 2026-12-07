@@ -1,0 +1,417 @@
+{
+  "version": 1,
+  "title": "Terres de Kaelis, un RPG de tenebres",
+  "tagline": "recree moi les Terres de Kaelis, un RPG de tenebres et de cristaux",
+  "seed": 2456326735,
+  "victory": "Le Gardien est tombe",
+  "world": {
+    "size": 460,
+    "baseColor": "#4a6a38",
+    "fog": {
+      "color": "#a8bccd",
+      "near": 70,
+      "far": 400
+    },
+    "biomes": [
+      {
+        "name": "Val du Depart",
+        "color": "#7a8c5a",
+        "props": "village",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 50,
+        "flat": 0.95
+      },
+      {
+        "name": "Forêt ancienne",
+        "color": "#2f5a2f",
+        "props": "forest",
+        "propColor": "#2f6a2f",
+        "center": [
+          130,
+          70
+        ],
+        "radius": 85,
+        "flat": 0.5
+      }
+    ],
+    "dungeon": {
+      "name": "Donjon de Thallas",
+      "center": [
+        -199,
+        16
+      ],
+      "radius": 55,
+      "color": "#3a3a4a",
+      "gateLevel": 6,
+      "floors": 3,
+      "miniboss": {
+        "id": "miniboss",
+        "name": "Champion Xanrok",
+        "level": 7,
+        "hp": 220,
+        "attack": 15,
+        "defense": 4,
+        "xp": 250,
+        "color": "#b06030",
+        "aggro": 14,
+        "loot": {
+          "gold": [
+            40,
+            80
+          ],
+          "items": [
+            "potion_soin",
+            "essence_ombre"
+          ],
+          "chance": 0.7
+        }
+      }
+    }
+  },
+  "startPosition": [
+    0,
+    22
+  ],
+  "player": {
+    "hp": 100,
+    "mp": 40,
+    "attack": 10,
+    "defense": 3
+  },
+  "npcs": [
+    {
+      "id": "elder",
+      "name": "Doyen Dramir",
+      "position": [
+        -6,
+        -10
+      ],
+      "color": "#c0a060",
+      "role": "quest",
+      "dialogue": [
+        {
+          "id": "start",
+          "text": "Bienvenue, voyageur. Terres de Kaelis, un RPG de tenebres souffre : des creatures ragent au-dela du val.\nPreuve-moi ta valeur.",
+          "options": [
+            {
+              "text": "Comment aider ?",
+              "next": "more"
+            },
+            {
+              "text": "Je repasserai.",
+              "next": null
+            }
+          ]
+        },
+        {
+          "id": "more",
+          "text": "Chasse les creatures de la region, puis affronte ce qui hante le donjon.\nLe forgeron t'equipera.",
+          "options": [
+            {
+              "text": "J'y vais.",
+              "next": null
+            }
+          ]
+        }
+      ],
+      "shop": []
+    },
+    {
+      "id": "smith",
+      "name": "Forgeron Drathas",
+      "position": [
+        10,
+        -14
+      ],
+      "color": "#80a0c0",
+      "role": "shop",
+      "dialogue": [
+        {
+          "id": "start",
+          "text": "Acier traite, prix honnetes !",
+          "options": [
+            {
+              "text": "Montre-moi.",
+              "action": "shop"
+            },
+            {
+              "text": "Plus tard.",
+              "next": null
+            }
+          ]
+        }
+      ],
+      "shop": [
+        "epee_fer",
+        "armure_cuir",
+        "potion_soin",
+        "potion_mana"
+      ]
+    },
+    {
+      "id": "scout",
+      "name": "Eclaireur Aelmir",
+      "position": [
+        0,
+        14
+      ],
+      "color": "#a0c080",
+      "role": "quest",
+      "dialogue": [
+        {
+          "id": "start",
+          "text": "J'ai vu des cristaux briller dans les terres sauvages.\nRapporte-les-moi et je te recompenserai.",
+          "options": [
+            {
+              "text": "Occupe-toi-en.",
+              "next": null
+            }
+          ]
+        }
+      ],
+      "shop": []
+    }
+  ],
+  "enemies": [
+    {
+      "id": "mob0",
+      "name": "Loup sauvage",
+      "biome": "Forêt ancienne",
+      "level": 2,
+      "hp": 46,
+      "attack": 9,
+      "defense": 2,
+      "xp": 24,
+      "color": "#6a5a48",
+      "count": 8,
+      "aggro": 12,
+      "ranged": false,
+      "eliteChance": 0.12,
+      "loot": {
+        "gold": [
+          2,
+          6
+        ],
+        "items": [
+          "potion_soin",
+          "minerai_fer"
+        ],
+        "chance": 0.35
+      }
+    }
+  ],
+  "boss": {
+    "id": "boss",
+    "name": "Jorthas le Devorateur",
+    "level": 8,
+    "hp": 420,
+    "attack": 20,
+    "defense": 6,
+    "xp": 600,
+    "color": "#8040a0",
+    "scale": 2.6,
+    "drop": "epee_lune"
+  },
+  "quests": [
+    {
+      "id": "q_kill",
+      "name": "Nettoyer les terres",
+      "giver": "elder",
+      "type": "kill",
+      "target": "mob0",
+      "targetName": "Loup sauvage",
+      "count": 5,
+      "rewardXp": 90,
+      "rewardGold": 40,
+      "rewardItem": "epee_fer",
+      "next": "q_collect",
+      "summary": "Eliminez 5 Loup sauvages."
+    },
+    {
+      "id": "q_collect",
+      "name": "Cristaux d'ambre",
+      "giver": "scout",
+      "type": "collect",
+      "target": "cristaux",
+      "count": 4,
+      "rewardXp": 120,
+      "rewardGold": 60,
+      "rewardItem": "armure_cuir",
+      "next": "q_talk",
+      "summary": "Ramassez 4 cristaux d'ambre dans les terres sauvages."
+    },
+    {
+      "id": "q_talk",
+      "name": "Conseil de guerre",
+      "giver": "elder",
+      "type": "talk",
+      "target": "smith",
+      "rewardXp": 60,
+      "rewardGold": 20,
+      "next": "q_boss",
+      "summary": "Consultez le forgeron sur la menace du donjon.",
+      "count": 1
+    },
+    {
+      "id": "q_boss",
+      "name": "Le coeur des tenebres",
+      "giver": "elder",
+      "type": "kill",
+      "target": "boss",
+      "targetName": "Gardien",
+      "count": 1,
+      "rewardXp": 400,
+      "rewardGold": 300,
+      "rewardItem": "epee_lune",
+      "summary": "Ouvrez la porte du donjon (niveau 6) et terrassez le Gardien."
+    }
+  ],
+  "items": {
+    "potion_soin": {
+      "name": "Potion de soin",
+      "type": "potion",
+      "heal": 50,
+      "value": 25
+    },
+    "potion_mana": {
+      "name": "Éther bleu",
+      "type": "potion",
+      "heal": 0,
+      "mp": 30,
+      "value": 30
+    },
+    "epee_fer": {
+      "name": "Épée de fer",
+      "type": "weapon",
+      "attack": 8,
+      "value": 60
+    },
+    "epee_lune": {
+      "name": "Lame de lune",
+      "type": "weapon",
+      "attack": 16,
+      "value": 200
+    },
+    "armure_cuir": {
+      "name": "Armure de cuir",
+      "type": "armor",
+      "defense": 5,
+      "value": 50
+    },
+    "armure_garde": {
+      "name": "Plate du garde",
+      "type": "armor",
+      "defense": 9,
+      "value": 120
+    },
+    "cristaux": {
+      "name": "Cristaux d'ambre",
+      "type": "quest",
+      "value": 5
+    },
+    "minerai_fer": {
+      "name": "Minerai de fer",
+      "type": "material",
+      "value": 8
+    },
+    "essence_ombre": {
+      "name": "Essence d'ombre",
+      "type": "material",
+      "value": 18
+    },
+    "epee_acier": {
+      "name": "Épée d'acier",
+      "type": "weapon",
+      "attack": 12,
+      "value": 150
+    },
+    "armure_plaques": {
+      "name": "Armure de plaques",
+      "type": "armor",
+      "defense": 7,
+      "value": 140
+    },
+    "potion_grande": {
+      "name": "Potion majeure",
+      "type": "potion",
+      "heal": 90,
+      "value": 60
+    }
+  },
+  "recipes": [
+    {
+      "id": "r_epee",
+      "name": "Épée d'acier",
+      "inputs": {
+        "minerai_fer": 4
+      },
+      "output": "epee_acier"
+    },
+    {
+      "id": "r_armure",
+      "name": "Armure de plaques",
+      "inputs": {
+        "minerai_fer": 6,
+        "essence_ombre": 1
+      },
+      "output": "armure_plaques"
+    },
+    {
+      "id": "r_potion",
+      "name": "Potion majeure",
+      "inputs": {
+        "essence_ombre": 2
+      },
+      "output": "potion_grande"
+    }
+  ],
+  "companion": {
+    "id": "comp",
+    "name": "Compagnon Galdor",
+    "color": "#4a80c0",
+    "attack": 8,
+    "joinsAfterQuest": "q_kill"
+  },
+  "skills": [
+    {
+      "id": "s1",
+      "name": "Frappe ardente",
+      "desc": "Frappe de zone autour de vous",
+      "mp": 12,
+      "damage": 30,
+      "radius": 6,
+      "color": "#e06030",
+      "maxRank": 3,
+      "level": 1
+    },
+    {
+      "id": "s2",
+      "name": "Soin sacre",
+      "desc": "Restaure des points de vie",
+      "mp": 16,
+      "heal": 45,
+      "color": "#60d080",
+      "maxRank": 3,
+      "level": 2
+    },
+    {
+      "id": "s3",
+      "name": "Nova de givre",
+      "desc": "Explosion de zone ample",
+      "mp": 24,
+      "damage": 55,
+      "radius": 9,
+      "color": "#60b0e0",
+      "maxRank": 3,
+      "level": 4
+    }
+  ],
+  "lore": [
+    "Autrefois prospere, Terres de Kaelis, un RPG de tenebres est tombe sous l'ombre du Jorthas le Devorateur.",
+    "Les anciens scellerent son donjon d'une porte runique.",
+    "Seul un heros aguerri pourra la briser."
+  ]
+}

@@ -1,0 +1,9 @@
+# Cles API — NE JAMAIS publier
+.env
+
+# Cache Python
+__pycache__/
+*.pyc
+
+# Systeme
+.DS_Store

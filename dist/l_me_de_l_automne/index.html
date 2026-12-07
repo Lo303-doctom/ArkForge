@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeu généré par ArkForge</title>
+<link rel="stylesheet" href="ui.css">
+<script type="importmap">
+{ "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  } }
+</script>
+</head>
+<body>
+<div id="vignette"></div>
+<div id="title-screen">
+  <h1 id="game-title">Chargement…</h1>
+  <p id="game-tagline"></p>
+  <button id="btn-new">Nouvelle partie</button>
+  <button id="btn-continue" style="display:none">Continuer</button>
+  <div id="lore"></div>
+</div>
+<div id="hud" style="display:none">
+  <div id="stats">
+    <div class="bar"><div id="hp-bar" class="fill hp"></div><span id="hp-text"></span></div>
+    <div class="bar"><div id="mp-bar" class="fill mp"></div><span id="mp-text"></span></div>
+    <div class="bar xp"><div id="xp-bar" class="fill xp"></div><span id="xp-text"></span></div>
+    <div id="level-gold"></div>
+  </div>
+  <div id="quest-tracker"></div>
+  <canvas id="minimap" width="170" height="170"></canvas>
+  <div id="controls-help">
+    ZQSD/WASD bouger · Souris caméra · Clic Attaque · F Compétence · E Interagir · I Inventaire · K Compétences · C Artisanat · J Quêtes · M Son
+  </div>
+  <div id="toasts"></div>
+  <div id="boss-bar" style="display:none"><div id="boss-name"></div><div class="bar"><div id="boss-hp" class="fill boss"></div></div></div>
+</div>
+<div id="dialogue" style="display:none">
+  <div id="dlg-name"></div>
+  <div id="dlg-text"></div>
+  <div id="dlg-options"></div>
+</div>
+<div id="inventory" style="display:none"></div>
+<div id="skills" style="display:none"></div>
+<div id="questlog" style="display:none"></div>
+<div id="craft" style="display:none"></div>
+<div id="interact-hint" style="display:none"></div>
+<div id="death-screen" style="display:none">
+  <h2>Vous êtes tombé…</h2>
+  <button id="btn-respawn">Renaître au village</button>
+</div>
+<div id="victory-screen" style="display:none">
+  <h2 id="victory-text">Victoire !</h2>
+  <p>Le monde est sauvé. Merci d'avoir joué.</p>
+  <button id="btn-keep-playing">Continuer d'explorer</button>
+</div>
+<script type="module" src="engine.js"></script>
+</body>
+</html>

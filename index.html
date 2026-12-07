@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArkForge — l'IA qui crée des jeux</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif; color: #cdd6e4;
+    background: radial-gradient(ellipse at top, #1a2338, #0b0f1a 65%);
+    min-height: 100vh; padding: 40px 20px 60px;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 44px; }
+  h1 {
+    font-size: clamp(2.2rem, 6vw, 3.4rem); letter-spacing: 6px; font-variant: small-caps;
+    color: #e0c474; text-shadow: 0 0 40px rgba(212,176,80,.35);
+  }
+  .sub { margin-top: 12px; color: #8b9ab0; font-size: 1.05rem; line-height: 1.6; }
+  .how {
+    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 26px 0 10px;
+    color: #9db2c9; font-size: .95rem;
+  }
+  .how span { background: rgba(14,20,34,.7); border: 1px solid #3a4a6a; border-radius: 20px; padding: 7px 16px; }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; margin-top: 30px;
+  }
+  .card {
+    background: linear-gradient(180deg, rgba(16,22,38,.92), rgba(9,13,24,.92));
+    border: 1px solid #3d4a66; border-radius: 10px; padding: 20px 22px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.5);
+  }
+  .card h2 { color: #e8d5a0; font-size: 1.3rem; font-variant: small-caps; letter-spacing: 1px; }
+  .tagline { margin-top: 6px; color: #8b9ab0; font-size: .92rem; line-height: 1.5; }
+  .tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: .74rem; background: rgba(90,120,80,.18); border: 1px solid rgba(140,170,120,.35);
+    color: #a8c49a; border-radius: 12px; padding: 2px 10px;
+  }
+  .boss { margin-top: 12px; color: #c98a8a; font-size: .88rem; }
+  .actions { margin-top: 16px; display: flex; gap: 10px; }
+  .btn {
+    display: inline-block; text-decoration: none; color: #f0dc9a; font-size: .92rem;
+    background: linear-gradient(180deg, #2b3d55, #182336); border: 1px solid #6a5a32;
+    border-radius: 4px; padding: 8px 18px; letter-spacing: 1px;
+  }
+  .btn:hover { border-color: #d4b050; }
+  .btn.small { padding: 8px 12px; color: #9db2c9; }
+  footer { margin-top: 50px; text-align: center; color: #5a6a82; font-size: .85rem; line-height: 1.7; }
+  footer a { color: #9db2c9; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>⚔ ArkForge</h1>
+    <p class="sub">L'IA qui crée des jeux : décrivez un monde en une phrase, l'IA construit un RPG 3D complet — jouable dans le navigateur, téléchargeable, partageable.</p>
+    <div class="how">
+      <span>1 · Décrivez votre jeu</span><span>2 · L'IA construit le monde</span><span>3 · Jouez &amp; partagez</span>
+    </div>
+  </header>
+  <main>
+    <div class="grid">
+    <div class="card">
+      <h2>Cités Flottantes : L&#x27;Âge de la Vapeur</h2>
+      <p class="tagline">Mystères dans les nuages, technologie à vapeur et aventures en solo</p>
+      <div class="tags"><span class="tag">Village</span><span class="tag">SkyCity</span><span class="tag">CloudForest</span><span class="tag">StormPeak</span></div>
+      <p class="boss">⚔ Boss : Aether Overlord</p>
+      <div class="actions">
+        <a class="btn" href="dist/cit_s_flottantes_l_ge_de_la_vapeur/">▶ Jouer</a>
+        <a class="btn small" href="dist/cit_s_flottantes_l_ge_de_la_vapeur.zip">⬇ ZIP</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Cités Flottantes : L&#x27;Âme du Vapeur</h2>
+      <p class="tagline">Mystère, intrigue et machines à vapeur géantes au-dessus des nuages</p>
+      <div class="tags"><span class="tag">Village</span><span class="tag">SkyCity</span><span class="tag">CloudForest</span><span class="tag">SteamCanyon</span></div>
+      <p class="boss">⚔ Boss : Aether Overlord</p>
+      <div class="actions">
+        <a class="btn" href="dist/cit_s_flottantes_l_me_du_vapeur/">▶ Jouer</a>
+        <a class="btn small" href="dist/cit_s_flottantes_l_me_du_vapeur.zip">⬇ ZIP</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Cursed Valley: Mage &amp; Invoker</h2>
+      <p class="tagline">Explorez une vallée maudite, maîtrisez la magie et invoquez des serviteurs pour vaincre les donjons labyrinthiques.</p>
+      <div class="tags"><span class="tag">Village</span><span class="tag">Cursed Vale</span><span class="tag">Bleak Forest</span><span class="tag">Ashen Ruins</span></div>
+      <p class="boss">⚔ Boss : Cursed Archon</p>
+      <div class="actions">
+        <a class="btn" href="dist/cursed_valley_mage_invoker/">▶ Jouer</a>
+        <a class="btn small" href="dist/cursed_valley_mage_invoker.zip">⬇ ZIP</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>L&#x27;Âme de l&#x27;Automne</h2>
+      <p class="tagline">Quand la forêt se souvient de la trahison, le rôdeur doit la protéger.</p>
+      <div class="tags"><span class="tag">Village</span><span class="tag">Autumn Forest</span><span class="tag">Misty Swamp</span><span class="tag">Crumbling Ruins</span></div>
+      <p class="boss">⚔ Boss : Lord Traitor</p>
+      <div class="actions">
+        <a class="btn" href="dist/l_me_de_l_automne/">▶ Jouer</a>
+        <a class="btn small" href="dist/l_me_de_l_automne.zip">⬇ ZIP</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Les Terres de Brume</h2>
+      <p class="tagline"></p>
+      <div class="tags"><span class="tag">Village</span><span class="tag">Foret</span></div>
+      <p class="boss">⚔ Boss : Seigneur de la Brume</p>
+      <div class="actions">
+        <a class="btn" href="dist/les_terres_de_brume/">▶ Jouer</a>
+        <a class="btn small" href="dist/les_terres_de_brume.zip">⬇ ZIP</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Royaume de Cendres</h2>
+      <p class="tagline">Un RPG médiéval-fantasy avec une forêt interdite, des terres brûlées et un donjon de dragon</p>
+      <div class="tags"><span class="tag">Val du Depart</span><span class="tag">Terres brûlées</span><span class="tag">Forêt ancienne</span></div>
+      <p class="boss">⚔ Boss : Aeliel le Devorateur</p>
+      <div class="actions">
+        <a class="btn" href="dist/royaume_de_cendres/">▶ Jouer</a>
+        <a class="btn small" href="dist/royaume_de_cendres.zip">⬇ ZIP</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Shangri-La Frontier</h2>
+      <p class="tagline">recrée moi Shangri-La Frontier</p>
+      <div class="tags"><span class="tag">Val du Depart</span><span class="tag">Forêt ancienne</span><span class="tag">Volcan actif</span><span class="tag">Volcan du Nord</span></div>
+      <p class="boss">⚔ Boss : Yrthas le Devorateur</p>
+      <div class="actions">
+        <a class="btn" href="dist/shangri_la_frontier/">▶ Jouer</a>
+        <a class="btn small" href="dist/shangri_la_frontier.zip">⬇ ZIP</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Terres de Brume</h2>
+      <p class="tagline">Une brume épaisse, des mystères anciens et un héros à forger.</p>
+      <div class="tags"><span class="tag">Village</span><span class="tag">Misty Swamp</span><span class="tag">Foggy Forest</span><span class="tag">Snowy Peaks</span></div>
+      <p class="boss">⚔ Boss : Seigneur des Brumes</p>
+      <div class="actions">
+        <a class="btn" href="dist/terres_de_brume/">▶ Jouer</a>
+        <a class="btn small" href="dist/terres_de_brume.zip">⬇ ZIP</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Terres de Brume, un RPG medieval</h2>
+      <p class="tagline">recree moi les Terres de Brume, un RPG medieval</p>
+      <div class="tags"><span class="tag">Val du Depart</span><span class="tag">Forêt ancienne</span></div>
+      <p class="boss">⚔ Boss : Cordor le Devorateur</p>
+      <div class="actions">
+        <a class="btn" href="dist/terres_de_brume_un_rpg_medieval/">▶ Jouer</a>
+        <a class="btn small" href="dist/terres_de_brume_un_rpg_medieval.zip">⬇ ZIP</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Terres de Kaelis</h2>
+      <p class="tagline">Un RPG d&#x27;ombres et de cristaux</p>
+      <div class="tags"><span class="tag">Village</span><span class="tag">Shadow Forest</span><span class="tag">Crystal Caves</span><span class="tag">Bleak Plains</span></div>
+      <p class="boss">⚔ Boss : Seigneur Cristallin</p>
+      <div class="actions">
+        <a class="btn" href="dist/terres_de_kaelis/">▶ Jouer</a>
+        <a class="btn small" href="dist/terres_de_kaelis.zip">⬇ ZIP</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Terres de Kaelis, un RPG de tenebres</h2>
+      <p class="tagline">recree moi les Terres de Kaelis, un RPG de tenebres et de cristaux</p>
+      <div class="tags"><span class="tag">Val du Depart</span><span class="tag">Forêt ancienne</span></div>
+      <p class="boss">⚔ Boss : Jorthas le Devorateur</p>
+      <div class="actions">
+        <a class="btn" href="dist/terres_de_kaelis_un_rpg_de_tenebres/">▶ Jouer</a>
+        <a class="btn small" href="dist/terres_de_kaelis_un_rpg_de_tenebres.zip">⬇ ZIP</a>
+      </div>
+    </div>
+    </div>
+  </main>
+  <footer>
+    <p>Généré par ArkForge — moteur 3D Three.js, IA génératrice de mondes, quêtes, donjons et boss.</p>
+    <p><a href="https://github.com/Lo303-doctom/ArkForge">Code source sur GitHub</a> · Projet libre : chacun peut créer son jeu.</p>
+  </footer>
+</div>
+</body>
+</html>

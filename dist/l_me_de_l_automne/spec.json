@@ -1,0 +1,500 @@
+{
+  "version": 1,
+  "title": "L'Âme de l'Automne",
+  "tagline": "Quand la forêt se souvient de la trahison, le rôdeur doit la protéger.",
+  "seed": 123456,
+  "victory": "Vaincre Lord Traitor et rétablir la confiance au sein de la forêt.",
+  "world": {
+    "size": 460,
+    "baseColor": "#A0522D",
+    "fog": {
+      "color": "#8B7355",
+      "near": 70,
+      "far": 400
+    },
+    "biomes": [
+      {
+        "name": "Village",
+        "color": "#7a8c5a",
+        "props": "village",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 50,
+        "flat": 0.95
+      },
+      {
+        "name": "Autumn Forest",
+        "color": "#D2691E",
+        "props": "village|forest",
+        "propColor": "#8B4513",
+        "center": [
+          0,
+          0
+        ],
+        "radius": 180,
+        "flat": 0.2
+      },
+      {
+        "name": "Misty Swamp",
+        "color": "#556B2F",
+        "props": "forest|rock",
+        "propColor": "#6B8E23",
+        "center": [
+          250,
+          150
+        ],
+        "radius": 130,
+        "flat": 0.3
+      },
+      {
+        "name": "Crumbling Ruins",
+        "color": "#708090",
+        "props": "rock|dead",
+        "propColor": "#A9A9A9",
+        "center": [
+          -220,
+          -180
+        ],
+        "radius": 120,
+        "flat": 0.4
+      }
+    ],
+    "dungeon": {
+      "name": "Betrayer's Keep",
+      "center": [
+        -220,
+        -180
+      ],
+      "radius": 45,
+      "color": "#4B0082",
+      "gateLevel": 6,
+      "floors": 3,
+      "rooms": 2,
+      "miniboss": {
+        "id": "miniboss",
+        "name": "Guardian of the Keep",
+        "level": 12,
+        "hp": 350,
+        "attack": 28,
+        "defense": 12,
+        "xp": 800,
+        "color": "#800080",
+        "aggro": 20,
+        "loot": {
+          "gold": [
+            80,
+            120
+          ],
+          "items": [
+            "reinforced_vest",
+            "reinforced_bow"
+          ],
+          "chance": 0.45
+        }
+      }
+    }
+  },
+  "startPosition": [
+    -10,
+    -12
+  ],
+  "player": {
+    "class": "ranger",
+    "hp": 100,
+    "mp": 40,
+    "attack": 10,
+    "defense": 3
+  },
+  "npcs": [
+    {
+      "id": "elder_ranger",
+      "name": "Elder Sylvan",
+      "position": [
+        -12,
+        -8
+      ],
+      "color": "#228B22",
+      "role": "quest",
+      "dialogue": [
+        {
+          "id": "d1",
+          "text": "Bienvenue, jeune rôdeur. La forêt sent la trahison… Peux‑tu enquêter ?",
+          "options": [
+            {
+              "text": "Oui, je suis prêt.",
+              "next": "q1_intro",
+              "action": null
+            },
+            {
+              "text": "Quel genre de trahison ?",
+              "next": "q1_intro",
+              "action": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shopkeeper",
+      "name": "Mira the Trader",
+      "position": [
+        5,
+        4
+      ],
+      "color": "#B8860B",
+      "role": "shop",
+      "dialogue": [
+        {
+          "id": "d2",
+          "text": "Besoin d'équipement ou de potions ? J'ai ce qu'il te faut.",
+          "options": [
+            {
+              "text": "Voir la boutique",
+              "next": null,
+              "action": "shop"
+            }
+          ]
+        }
+      ],
+      "shop": [
+        "wooden_bow",
+        "leather_vest",
+        "healing_potion",
+        "vigor_elixir"
+      ]
+    },
+    {
+      "id": "lore_keeper",
+      "name": "Old Rowan",
+      "position": [
+        260,
+        140
+      ],
+      "color": "#2F4F4F",
+      "role": "lore",
+      "dialogue": [
+        {
+          "id": "d3",
+          "text": "Il y a longtemps, le chef des rôdeurs a pactisé avec les ténèbres…",
+          "options": [
+            {
+              "text": "Continuer",
+              "next": null,
+              "action": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "enemies": [
+    {
+      "id": "forest_spirit",
+      "name": "Esprit de la Forêt",
+      "biome": "Autumn Forest",
+      "level": 5,
+      "hp": 80,
+      "attack": 15,
+      "defense": 5,
+      "xp": 120,
+      "color": "#228B22",
+      "count": 12,
+      "aggro": 15,
+      "loot": {
+        "gold": [
+          10,
+          20
+        ],
+        "items": [
+          "oak_bark"
+        ],
+        "chance": 0.6
+      }
+    },
+    {
+      "id": "swamp_wraith",
+      "name": "Spectre du Marais",
+      "biome": "Misty Swamp",
+      "level": 8,
+      "hp": 120,
+      "attack": 22,
+      "defense": 8,
+      "xp": 200,
+      "color": "#556B2F",
+      "count": 8,
+      "aggro": 18,
+      "ranged": true,
+      "loot": {
+        "gold": [
+          20,
+          35
+        ],
+        "items": [
+          "crimson_leaf"
+        ],
+        "chance": 0.5
+      }
+    },
+    {
+      "id": "ruin_guardian",
+      "name": "Gardien des Ruines",
+      "biome": "Crumbling Ruins",
+      "level": 10,
+      "hp": 180,
+      "attack": 30,
+      "defense": 12,
+      "xp": 350,
+      "color": "#708090",
+      "count": 5,
+      "aggro": 20,
+      "archetype": "invoker",
+      "eliteChance": 0.15,
+      "loot": {
+        "gold": [
+          30,
+          50
+        ],
+        "items": [
+          "ancient_key"
+        ],
+        "chance": 0.4
+      }
+    }
+  ],
+  "boss": {
+    "id": "boss",
+    "name": "Lord Traitor",
+    "level": 15,
+    "hp": 800,
+    "attack": 45,
+    "defense": 20,
+    "xp": 2000,
+    "color": "#8B0000",
+    "scale": 1.8,
+    "drop": "betrayal_letter"
+  },
+  "quests": [
+    {
+      "id": "q1_intro",
+      "name": "Le Souffle du Traître",
+      "giver": "elder_ranger",
+      "type": "talk",
+      "target": "elder_ranger",
+      "count": 0,
+      "rewardXp": 150,
+      "rewardGold": 50,
+      "rewardItem": "healing_potion",
+      "next": "q2_collect",
+      "summary": "Elder Sylvan te confie la mission d'enquêter sur la trahison."
+    },
+    {
+      "id": "q2_collect",
+      "name": "Collecte de Matériaux",
+      "giver": "elder_ranger",
+      "type": "collect",
+      "target": "material",
+      "targetName": "oak_bark",
+      "count": 8,
+      "rewardXp": 250,
+      "rewardGold": 100,
+      "rewardItem": "reinforced_bow",
+      "next": "q3_branch",
+      "summary": "Récupère 8 écorces de chêne dans la forêt."
+    },
+    {
+      "id": "q3_branch",
+      "name": "Choix du Sentier",
+      "giver": "elder_ranger",
+      "type": "kill",
+      "target": "enemy",
+      "targetName": "swamp_wraith",
+      "count": 4,
+      "rewardXp": 300,
+      "rewardGold": 150,
+      "rewardItem": "vigor_elixir",
+      "summary": "Affronte les spectres du marais. Une décision importante t'attend.",
+      "branches": {
+        "prompt": "Quel chemin choisir ?",
+        "options": [
+          {
+            "label": "Aller directement au Donjon",
+            "goal": {
+              "target": "enemy",
+              "count": 4
+            },
+            "reward": {
+              "gold": 200,
+              "xp": 400
+            },
+            "text": "Tu décides de te précipiter vers le Keep, ignorant les indices."
+          },
+          {
+            "label": "Chercher le Secret du Traître",
+            "goal": {
+              "target": "enemy",
+              "count": 4
+            },
+            "reward": {
+              "gold": 300,
+              "xp": 500
+            },
+            "text": "Tu explores les ruines pour découvrir le plan du traître."
+          }
+        ]
+      },
+      "next": "q4_final"
+    },
+    {
+      "id": "q4_final",
+      "name": "Affrontement Final",
+      "giver": "elder_ranger",
+      "type": "kill",
+      "target": "boss",
+      "targetName": "Lord Traitor",
+      "count": 1,
+      "rewardXp": 1000,
+      "rewardGold": 500,
+      "rewardItem": "betrayal_letter",
+      "summary": "Pénètre dans le Keep et élimine le Lord Traitor pour sauver la forêt."
+    }
+  ],
+  "items": {
+    "oak_bark": {
+      "name": "Écorce de Chêne",
+      "type": "material",
+      "value": 5
+    },
+    "crimson_leaf": {
+      "name": "Feuille Carmin",
+      "type": "material",
+      "value": 7
+    },
+    "wooden_bow": {
+      "name": "Arc en Bois",
+      "type": "weapon",
+      "attack": 12,
+      "value": 30
+    },
+    "reinforced_bow": {
+      "name": "Arc Renforcé",
+      "type": "weapon",
+      "attack": 22,
+      "value": 80
+    },
+    "leather_vest": {
+      "name": "Veste en Cuir",
+      "type": "armor",
+      "defense": 8,
+      "value": 40
+    },
+    "reinforced_vest": {
+      "name": "Cuir Renforcé",
+      "type": "armor",
+      "defense": 14,
+      "value": 90
+    },
+    "healing_potion": {
+      "name": "Potion de Guérison",
+      "type": "potion",
+      "heal": 50,
+      "value": 20
+    },
+    "vigor_elixir": {
+      "name": "Élixir de Vigueur",
+      "type": "potion",
+      "heal": 30,
+      "mp": 30,
+      "value": 35
+    },
+    "betrayal_letter": {
+      "name": "Lettre de Trahison",
+      "type": "quest",
+      "value": 0
+    },
+    "ancient_key": {
+      "name": "Clé Ancienne",
+      "type": "key",
+      "value": 0
+    }
+  },
+  "recipes": [
+    {
+      "id": "recipe_bow",
+      "name": "Fabrication d'Arc Renforcé",
+      "inputs": {
+        "wooden_bow": 1,
+        "crimson_leaf": 3
+      },
+      "output": "reinforced_bow"
+    },
+    {
+      "id": "recipe_vest",
+      "name": "Fabrication de Cuir Renforcé",
+      "inputs": {
+        "leather_vest": 1,
+        "oak_bark": 4
+      },
+      "output": "reinforced_vest"
+    },
+    {
+      "id": "recipe_elixir",
+      "name": "Élixir de Vigueur",
+      "inputs": {
+        "healing_potion": 1,
+        "crimson_leaf": 2
+      },
+      "output": "vigor_elixir"
+    }
+  ],
+  "companion": {
+    "id": "falcon",
+    "name": "Aigle de Sylve",
+    "color": "#A9A9A9",
+    "attack": 14,
+    "joinsAfterQuest": "q2_collect"
+  },
+  "skills": [
+    {
+      "id": "piercing_shot",
+      "name": "Flèche Perçante",
+      "desc": "Une flèche rapide inflige des dégâts ciblés.",
+      "mp": 5,
+      "damage": 25,
+      "color": "#556B2F",
+      "maxRank": 4,
+      "level": 1,
+      "class": "ranger"
+    },
+    {
+      "id": "nature_grace",
+      "name": "Grâce de la Nature",
+      "desc": "Soigne le rôdeur et ses alliés proches.",
+      "mp": 12,
+      "heal": 40,
+      "radius": 3,
+      "color": "#228B22",
+      "maxRank": 3,
+      "level": 2,
+      "class": "ranger"
+    },
+    {
+      "id": "rain_of_arrows",
+      "name": "Pluie de Flèches",
+      "desc": "Une pluie d'arbalètes inflige des dégâts en zone.",
+      "mp": 25,
+      "damage": 45,
+      "radius": 4,
+      "color": "#8B4513",
+      "maxRank": 4,
+      "level": 4,
+      "class": "ranger"
+    }
+  ],
+  "lore": [
+    "La forêt d'Automne était autrefois protégée par un conseil de rôdeurs.",
+    "Un jour, le chef du conseil conclut un pacte secret avec les ténèbres pour augmenter son pouvoir.",
+    "La trahison fut révélée lorsque les esprits de la nature commencèrent à se rebeller."
+  ]
+}

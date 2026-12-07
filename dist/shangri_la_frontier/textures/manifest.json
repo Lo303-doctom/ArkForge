@@ -1,0 +1,18 @@
+{
+ "size": 512,
+ "ai": false,
+ "ground": {
+  "style": "forest",
+  "repeat": 34,
+  "albedo": "ground_albedo.png",
+  "normal": "ground_normal.png",
+  "rough": "ground_rough.png"
+ },
+ "rock": {
+  "style": "rock",
+  "repeat": 2,
+  "albedo": "rock_albedo.png",
+  "normal": "rock_normal.png",
+  "rough": "rock_rough.png"
+ }
+}

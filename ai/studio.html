@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArkForge Studio</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: radial-gradient(ellipse at top, #141c2c 0%, #05070c 70%); color: #e8e2d0;
+         font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; padding: 40px 20px; }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  h1 { font-size: 2.2rem; letter-spacing: 2px; text-shadow: 0 0 30px rgba(120,180,255,.4); }
+  .sub { color: #8b9ab0; margin: 6px 0 26px; }
+  .badge { display: inline-block; font-size: .75rem; padding: 3px 10px; border-radius: 12px;
+           border: 1px solid #4a6484; color: #9db2c9; vertical-align: middle; margin-left: 10px; }
+  .badge.on { border-color: #50a860; color: #90d8a0; }
+  label { display: block; font-size: .85rem; color: #9db2c9; margin: 18px 0 6px; letter-spacing: 1px; }
+  textarea, input[type=text] { width: 100%; background: rgba(10,16,28,.8); color: #e8e2d0;
+    border: 1px solid #3a4a68; border-radius: 6px; padding: 12px 14px; font-size: 1rem; font-family: inherit; }
+  textarea { min-height: 90px; resize: vertical; }
+  textarea:focus, input:focus { outline: none; border-color: #7ea0cc; }
+  .row { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+  button { background: linear-gradient(180deg, #3a5478, #243650); color: #e8e2d0;
+    border: 1px solid #5a7aa4; padding: 12px 30px; font-size: 1rem; cursor: pointer;
+    border-radius: 4px; letter-spacing: 1px; }
+  button:hover { background: linear-gradient(180deg, #4a668c, #2e4262); }
+  button:disabled { opacity: .45; cursor: default; }
+  .status { color: #d4b050; margin-top: 14px; min-height: 22px; font-size: .95rem; }
+  .card { background: rgba(8,12,22,.9); border: 1px solid #5a7aa4; border-radius: 8px;
+          padding: 22px; margin-top: 20px; }
+  .card h2 { color: #d4b050; margin-bottom: 4px; }
+  .card .tag { color: #9db2c9; font-style: italic; margin-bottom: 14px; }
+  .card .ia-msg { background: rgba(40,60,90,.35); border-left: 3px solid #5070d4;
+                  padding: 10px 14px; border-radius: 0 4px 4px 0; margin-bottom: 16px;
+                  font-size: .95rem; line-height: 1.5; color: #c8d6ea; }
+  .card .ia-msg b { color: #7ea0cc; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; }
+  .chip { font-size: .8rem; border: 1px solid #3a4a68; border-radius: 12px; padding: 4px 12px; color: #9db2c9; }
+  .chip.boss { border-color: #a04070; color: #e090b0; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  #games { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+           gap: 16px; padding: 0; }
+  #games .gcard { margin-top: 0; display: flex; flex-direction: column; }
+  #games .gcard .actions { margin-top: auto; }
+  #games .gcard h2 { font-size: 1.1rem; }
+  .gal-title { color: #d4b050; margin: 26px 0 4px; letter-spacing: 2px; font-size: 1.05rem; }
+  .actions a { text-decoration: none; }
+  .game-row { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+              padding: 10px 0; border-bottom: 1px solid #233048; }
+  .game-row b { color: #d4b050; }
+  .game-row .meta { color: #8b9ab0; font-size: .8rem; }
+  .game-row .btns { display: flex; gap: 8px; }
+  .game-row button { padding: 6px 14px; font-size: .85rem; }
+  h3 { color: #8b9ab0; letter-spacing: 1px; font-size: .85rem; margin: 34px 0 8px; }
+  .error { color: #e07070; }
+  #clarify { display: none; margin-top: 20px; background: rgba(8,12,22,.9);
+             border: 1px solid #5a7aa4; border-radius: 8px; padding: 20px 22px; }
+  #clarify h3 { margin: 0 0 4px; color: #d4b050; font-size: 1rem; }
+  #clarify .hint { color: #8b9ab0; font-size: .8rem; margin-bottom: 14px; }
+  .question { margin: 14px 0; }
+  .question p { color: #c8d6ea; font-size: .95rem; margin-bottom: 8px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt { font-size: .85rem; border: 1px solid #3a4a68; border-radius: 14px;
+         padding: 7px 16px; color: #9db2c9; cursor: pointer; user-select: none;
+         background: rgba(16,24,40,.6); }
+  .opt:hover { border-color: #7ea0cc; color: #d8e4f4; }
+  .opt.sel { border-color: #d4b050; color: #f0d880; background: rgba(90,70,20,.35); }
+  .clarify-actions { display: flex; gap: 12px; margin-top: 18px; align-items: center; }
+  .skip { color: #8b9ab0; font-size: .85rem; cursor: pointer; text-decoration: underline; }
+  .revise { display: flex; gap: 8px; margin-top: 14px; }
+  .revise input { flex: 1; background: rgba(10,16,28,.8); color: #e8e2d0;
+    border: 1px solid #3a4a68; border-radius: 6px; padding: 9px 12px; font-size: .9rem; font-family: inherit; }
+  .revise button { padding: 9px 16px; font-size: .85rem; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>⚒ ArkForge Studio <span id="badge" class="badge">…</span></h1>
+  <p class="sub">Décrivez votre RPG en une phrase. L'IA génère le monde, les quêtes, les PNJ, le boss — et vous jouez aussitôt.</p>
+
+  <label for="prompt">Votre jeu</label>
+  <textarea id="prompt" placeholder="Ex : Un RPG médiéval-fantasy avec une forêt interdite, des terres brûlées et un donjon de dragon"></textarea>
+  <label for="name">Titre (optionnel)</label>
+  <input type="text" id="name" placeholder="Laisser vide pour un titre généré par l'IA">
+  <div class="row"><button id="btn-create">Créer mon jeu</button></div>
+  <div id="clarify">
+    <h3>POUR UN RÉSULTAT PARFAIT</h3>
+    <div class="hint">L'IA a quelques questions pour cerner ta vision — clique ce qui te ressemble.</div>
+    <div id="questions"></div>
+    <div class="clarify-actions">
+      <button id="btn-launch">Lancer la création ✨</button>
+      <span class="skip" id="btn-skip">Passer, lancez direct</span>
+    </div>
+  </div>
+  <div id="status" class="status"></div>
+  <div id="result"></div>
+
+  <h3 class="gal-title">GALERIE — TOUS LES JEUX <span id="gal-count" style="color:#8b9ab0;font-size:.85rem;letter-spacing:0"></span></h3>
+  <div id="games"><em style="color:#8b9ab0">Chargement…</em></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+async function loadStatus() {
+  try {
+    const r = await (await fetch('/api/status')).json();
+    $('badge').textContent = r.llm ? 'IA connectee' : 'IA locale (regles)';
+    $('badge').className = 'badge ' + (r.llm ? 'on' : '');
+  } catch { $('badge').textContent = 'hors ligne'; }
+}
+
+function cardHtml(g) {
+  return `${g.message ? `<div class="ia-msg"><b>L'IA :</b> ${g.message}</div>` : ''}
+    <h2>${g.title}</h2><div class="tag">${g.tagline || ''}</div>
+    <div class="chips">
+      ${g.biomes.map(b => `<span class="chip">${b}</span>`).join('')}
+      <span class="chip">${g.nbQuests} quêtes</span>
+      <span class="chip">${g.nbEnemies} ennemis</span>
+      ${g.skills.map(s => `<span class="chip">✦ ${s}</span>`).join('')}
+      ${g.boss ? `<span class="chip boss">☠ ${g.boss}</span>` : ''}
+    </div>
+    <div class="actions">
+      <a href="/play/${g.slug}/" target="_blank"><button>▶ Jouer</button></a>
+      <a href="/download/${g.slug}.zip"><button>⬇ Télécharger le ZIP</button></a>
+    </div>
+    <div class="revise">
+      <input type="text" id="rev-${g.slug}" placeholder="Ex : ajoute un dragon de glace comme boss final, rend le monde plus sombre…">
+      <button onclick="revise('${g.slug}')">Demander à l'IA</button>
+    </div>
+    <div id="revmsg-${g.slug}" class="ia-msg" style="display:none"></div>`;
+}
+
+async function loadGames() {
+  try {
+    const { games } = await (await fetch('/api/games')).json();
+    $('gal-count').textContent = games.length ? games.length + ' jeu(x) dans la galerie' : '';
+    $('games').innerHTML = games.length ? games.map(g =>
+      `<div class="card gcard">${cardHtml(g)}</div>`).join('')
+      : '<em style="color:#8b9ab0; grid-column: 1/-1">Aucun jeu encore. Créez le premier !</em>';
+    for (const [slug, msg] of Object.entries(reviseMsgs)) {
+      const el = document.getElementById('revmsg-' + slug);
+      if (el) { el.innerHTML = msg; el.style.display = 'block'; }
+    }
+  } catch { $('games').innerHTML = '<em class="error">Liste indisponible.</em>'; }
+}
+
+let currentPrompt = '';
+let currentQuestions = [];
+
+async function startClarify() {
+  const prompt = $('prompt').value.trim();
+  if (!prompt) { $('status').textContent = 'Écrivez d\'abord une description.'; return; }
+  currentPrompt = prompt;
+  $('btn-create').disabled = true;
+  $('status').textContent = 'L\'IA analyse ta demande…';
+  $('result').innerHTML = '';
+  try {
+    const r = await fetch('/api/clarify', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt })
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || 'Erreur inconnue');
+    currentQuestions = data.questions || [];
+    if (currentQuestions.length) {
+      $('questions').innerHTML = currentQuestions.map((q, qi) =>
+        `<div class="question" data-qid="${q.id}"><p>${qi + 1}. ${q.question}</p>
+         <div class="opts">${q.options.map(o => `<span class="opt" data-v="${o}">${o}</span>`).join('')}</div></div>`).join('');
+      document.querySelectorAll('.opt').forEach(el => el.onclick = () => {
+        el.parentElement.querySelectorAll('.opt').forEach(o => o.classList.remove('sel'));
+        el.classList.add('sel');
+      });
+      $('clarify').style.display = 'block';
+      $('status').textContent = '';
+    } else {
+      await runGenerate(null);
+    }
+  } catch (e) {
+    await runGenerate(null);
+  } finally {
+    $('btn-create').disabled = false;
+  }
+}
+
+async function runGenerate(answers) {
+  $('btn-create').disabled = true;
+  $('clarify').style.display = 'none';
+  $('status').textContent = 'Génération du monde en cours… (quelques secondes)';
+  $('result').innerHTML = '';
+  try {
+    const r = await fetch('/api/generate', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: currentPrompt, name: $('name').value.trim(), answers })
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || 'Erreur inconnue');
+    $('status').textContent = 'Jeu prêt !';
+    $('result').innerHTML = '<div class="card">' + cardHtml(data) + '</div>';
+    loadGames();
+  } catch (e) {
+    $('status').innerHTML = '<span class="error">Échec : ' + e.message + '</span>';
+  } finally {
+    $('btn-create').disabled = false;
+  }
+}
+
+const reviseMsgs = {};
+
+async function doRevise(slug, instruction, msgEl) {
+  msgEl.style.display = 'block';
+  msgEl.innerHTML = '<b>L\'IA :</b> je retravaille le monde… (10-30 s)';
+  try {
+    const r = await fetch('/api/revise', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ slug, prompt: instruction })
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || 'Erreur inconnue');
+    reviseMsgs[slug] = '<b>L\'IA :</b> ' + data.message;
+    await loadGames();
+    msgEl.innerHTML = reviseMsgs[slug];
+  } catch (e) {
+    reviseMsgs[slug] = '<b class="error">Échec :</b> ' + e.message;
+    msgEl.innerHTML = reviseMsgs[slug];
+  }
+}
+
+function reviseField(slug, zone) {
+  return document.querySelector(`#${zone} #rev-${slug}`);
+}
+
+async function revise(slug) {
+  const input = reviseField(slug, 'result') || reviseField(slug, 'games');
+  const msgEl = (document.querySelector(`#result #revmsg-${slug}`) ||
+                 document.querySelector(`#games #revmsg-${slug}`));
+  if (!input || !msgEl) return;
+  const instruction = (input.value || '').trim();
+  if (!instruction) { input.placeholder = 'Écris ta modification d\'abord…'; return; }
+  await doRevise(slug, instruction, msgEl);
+}
+
+$('btn-create').onclick = startClarify;
+$('btn-launch').onclick = () => {
+  const answers = {};
+  document.querySelectorAll('.question').forEach(q => {
+    const sel = q.querySelector('.opt.sel');
+    if (sel) answers[q.dataset.qid] = sel.dataset.v;
+  });
+  runGenerate(Object.keys(answers).length ? answers : null);
+};
+$('btn-skip').onclick = () => runGenerate(null);
+
+loadStatus();
+loadGames();
+</script>
+</body>
+</html>
